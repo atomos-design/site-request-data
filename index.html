@@ -200,6 +200,13 @@ a.pg:hover{background:var(--bhover)}
 .more-b{font-size:14.5px;line-height:1.7}
 .more-b li{margin:6px 0}
 .pane{max-width:1040px}
+.sub-h{margin:36px 0 12px;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.cmp-h h3{font-size:20px;letter-spacing:-.02em}
+.now-h h2{font-size:22px}
+.hist h2{font-size:26px}
+.ask small{font-size:14px;font-weight:500;color:var(--ink2);margin-bottom:4px}
+.more summary{font-size:17px;font-weight:600;color:var(--ink)}
+.more-b h4{margin:18px 0 6px;font-size:16.5px}
 </style>
 </head>
 <body>
@@ -284,7 +291,6 @@ function askShots(rd) {
 }
 function workHead(rd) {
   const bits = [];
-  if (rd.result) bits.push(`<span class="pill ${STAT[rd.result] || ''}">${esc(rd.result)}</span>`);
   if (rd.direct) bits.push(`<span class="wh-t">대표 스킨에 바로 반영${rd.backup ? ' · 백업 스킨 ' + esc(rd.backup) + '번' : ''}</span>`);
   return bits.length ? `<div class="wh">${bits.join('')}</div>` : '';
 }
