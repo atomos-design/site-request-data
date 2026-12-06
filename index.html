@@ -327,7 +327,7 @@ function shotsHtml(rd, key) {
   const sh = rd.shots || []; if (!sh.length) return '';
   const v = vw[key] && sh.find(x => x.view === vw[key]) ? vw[key] : sh[0].view, s = sh.find(x => x.view === v);
   return `<div class="cmp"><div class="cmp-h"><h3>작업 결과 화면</h3>${sh.length > 1 ? `<div class="seg">${sh.map(x => `<button data-vw="${esc(key)}" data-v="${esc(x.view)}" aria-pressed="${x.view === v}">${x.view === 'p' ? 'PC' : '모바일'}</button>`).join('')}</div>` : `<span class="note">${s.view === 'p' ? 'PC' : '모바일'} 화면</span>`}</div>
-    <div class="shots"><figure><figcaption><b>작업 전 (${esc(s.beforeLabel)})</b><span>${esc(s.beforeSub || '')}</span></figcaption><div class="frame"><img src="${esc(safeUrl(s.before))}" alt="${esc(s.beforeLabel)} 화면"></div></figure>
+    <div class="shots"><figure><figcaption><b>작업 전 (${esc(s.beforeLabel)}${s.beforeSub ? ' · ' + esc(s.beforeSub) : ''})</b></figcaption><div class="frame"><img src="${esc(safeUrl(s.before))}" alt="${esc(s.beforeLabel)} 화면"></div></figure>
     <figure class="after"><figcaption><b>작업 후 (${esc(String(s.afterSub || '').replace(/^스킨 (\d+)번$/, '$1번 스킨'))})</b></figcaption><div class="frame"><img src="${esc(safeUrl(s.after))}" alt="${esc(s.afterLabel)} 화면">${(s.pins || []).map((t, i) => `<span class="pin" style="top:${Number(t) || 0}%">${i + 1}</span>`).join('')}</div></figure></div>
     ${keysHtml(rd)}${keepHtml(rd)}</div>`;
 }
