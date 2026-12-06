@@ -250,6 +250,10 @@ a.pg:hover{background:var(--bhover)}
 .more summary{padding:18px 0;border-radius:0;font-size:17px}
 .more .ls{padding-bottom:8px}
 @media(min-width:900px){.now ul{display:block}}
+.cmp{margin:8px 0 0;padding:24px 26px 26px;border-radius:20px;background:#f6f7f9}
+.cmp .cmp-sub:first-of-type{margin-top:26px}
+.cmp .frame{background:#fff}
+.cmp + .sub-h,.cmp ~ .sub-h:first-of-type{margin-top:44px}
 </style>
 </head>
 <body>
@@ -351,7 +355,7 @@ function roundBody(r, rd, i) {
     ${(rd.decided || []).length ? `<h4 class="sub-h">작업 전에 정한 것</h4><div class="chips">${rd.decided.map(d => `<span class="chip">${esc(d[0])} <b>${esc(d[1])}</b></span>`).join('')}</div>` : ''}
     ${rd.differ ? `<h4 class="sub-h">요청과 다르게 하는 것</h4><p style="margin:0;font-size:15px;color:var(--ink2)">${esc(rd.differ)}</p>` : ''}`;
   return `${workHead(rd)}${rd.ask ? `<p class="ask"><small>요청</small>${esc(rd.ask)}</p>` : ''}${askShots(rd)}
-    ${shotsHtml(rd, key) || (keysHtml(rd) + keepHtml(rd) + baHtml(rd))}
+    ${shotsHtml(rd, key) || ((rd.keys || []).length || keepItems(rd).length ? `<div class="cmp"><div class="cmp-h"><h3>작업 결과</h3></div>${keysHtml(rd) + keepHtml(rd) + baHtml(rd)}</div>` : baHtml(rd))}
     ${(rd.extra || []).map(x => `<h4 class="sub-h">${esc(x[0])}</h4><ul class="ls">${(x[1] || []).map(y => `<li>${esc(y)}</li>`).join('')}</ul>`).join('')}
     ${rd.shots && rd.shots.length ? baHtml(rd) : ''}
     ${(rd.ai || []).length ? `<h4 class="sub-h">요청에 없어서 AI가 정한 것</h4><ul class="ls">${rd.ai.map(a => `<li>${esc(a[0])}${a[1] ? `<small>${esc(a[1])}</small>` : ''}</li>`).join('')}</ul>` : ''}
