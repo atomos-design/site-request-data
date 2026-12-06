@@ -207,6 +207,25 @@ a.pg:hover{background:var(--bhover)}
 .ask small{font-size:14px;font-weight:500;color:var(--ink2);margin-bottom:4px}
 .more summary{font-size:17px;font-weight:600;color:var(--ink)}
 .more-b h4{margin:18px 0 6px;font-size:16.5px}
+.cmp-sub{margin:24px 0 10px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.keepl{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.keepl li{padding:8px 13px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:14.5px;color:var(--ink2)}
+.more{margin-top:32px;border-radius:20px;background:#f9fafb;box-shadow:0 0 0 1px var(--line)}
+.more summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-radius:20px;cursor:pointer}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid var(--ink3);border-bottom:2px solid var(--ink3);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.more[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.more summary:focus{outline:none}.more summary:focus-visible{box-shadow:0 0 0 2px var(--blue)}
+.more-b{padding:0 22px 24px;font-size:15px;color:var(--ink2)}
+.more-b h4{margin:24px 0 10px;font-size:16.5px;color:var(--ink)}
+.more-b h4:first-child{margin-top:2px}
+.more-b ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.more-b li{margin:0;padding:12px 16px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line);line-height:1.6}
+.more-b .chk li{position:relative;padding-left:42px}
+.more-b .chk li::before{content:"";position:absolute;left:17px;top:18px;width:11px;height:6px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+.more-b .set li b{display:block;margin-bottom:2px;font-weight:600;color:var(--ink)}
+.more-b .files li{font-size:14px}
+.more-b code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;padding:2px 6px;border-radius:6px;background:var(--mist);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -274,7 +293,9 @@ function nowBox(r) {
     <p class="note">체크 표시는 이 브라우저에만 저장돼요.</p></section>`;
 }
 
-const keysHtml = rd => (rd.keys || []).length ? `<ol class="keys">${rd.keys.map((k, i) => `<li><span class="n">${i + 1}</span><span>${esc(k[0])}<small>${esc(k[1] || '')}</small></span></li>`).join('')}</ol>` : '';
+const keysHtml = rd => (rd.keys || []).length ? `<h4 class="cmp-sub">바뀐 것</h4><ol class="keys">${rd.keys.map((k, i) => `<li><span class="n">${i + 1}</span><span>${esc(k[0])}<small>${esc(k[1] || '')}</small></span></li>`).join('')}</ol>` : '';
+const keepItems = rd => !rd.keep ? [] : Array.isArray(rd.keep) ? rd.keep : String(rd.keep).replace(/^그대로 둔 것\s*:\s*/, '').split(/,\s*/).filter(Boolean);
+const keepHtml = rd => keepItems(rd).length ? `<h4 class="cmp-sub">바꾸지 않은 것</h4><ul class="keepl">${keepItems(rd).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
 const baHtml = rd => (rd.ba || []).length ? `<div class="ba">${rd.ba.map(b => `<div><span>${esc(b[0])}</span><s>${esc(b[1])}</s><span aria-hidden="true">→</span><b>${esc(b[2])}</b></div>`).join('')}</div>` : '';
 function shotsHtml(rd, key) {
   const sh = rd.shots || []; if (!sh.length) return '';
@@ -282,7 +303,7 @@ function shotsHtml(rd, key) {
   return `<div class="cmp"><div class="cmp-h"><h3>작업 결과 화면</h3>${sh.length > 1 ? `<div class="seg">${sh.map(x => `<button data-vw="${esc(key)}" data-v="${esc(x.view)}" aria-pressed="${x.view === v}">${x.view === 'p' ? 'PC' : '모바일'}</button>`).join('')}</div>` : `<span class="note">${s.view === 'p' ? 'PC' : '모바일'} 화면</span>`}</div>
     <div class="shots"><figure><figcaption><b>작업 전 (${esc(s.beforeLabel)})</b><span>${esc(s.beforeSub || '')}</span></figcaption><div class="frame"><img src="${esc(safeUrl(s.before))}" alt="${esc(s.beforeLabel)} 화면"></div></figure>
     <figure class="after"><figcaption><b>작업 후 (${esc(String(s.afterSub || '').replace(/^스킨 (\d+)번$/, '$1번 스킨'))})</b></figcaption><div class="frame"><img src="${esc(safeUrl(s.after))}" alt="${esc(s.afterLabel)} 화면">${(s.pins || []).map((t, i) => `<span class="pin" style="top:${Number(t) || 0}%">${i + 1}</span>`).join('')}</div></figure></div>
-    ${keysHtml(rd)}</div>`;
+    ${keysHtml(rd)}${keepHtml(rd)}</div>`;
 }
 
 function askShots(rd) {
@@ -304,14 +325,14 @@ function roundBody(r, rd, i) {
     ${(rd.decided || []).length ? `<h4 class="sub-h">작업 전에 정한 것</h4><div class="chips">${rd.decided.map(d => `<span class="chip">${esc(d[0])} <b>${esc(d[1])}</b></span>`).join('')}</div>` : ''}
     ${rd.differ ? `<h4 class="sub-h">요청과 다르게 하는 것</h4><p style="margin:0;font-size:15px;color:var(--ink2)">${esc(rd.differ)}</p>` : ''}`;
   return `${workHead(rd)}${rd.ask ? `<p class="ask"><small>요청</small>${esc(rd.ask)}</p>` : ''}${askShots(rd)}
-    ${shotsHtml(rd, key) || (keysHtml(rd) + baHtml(rd))}
+    ${shotsHtml(rd, key) || (keysHtml(rd) + keepHtml(rd) + baHtml(rd))}
     ${(rd.pages || []).length ? `<h4 class="sub-h">확인할 페이지</h4><div class="pages">${rd.pages.map(x => { const u = safeUrl(x[1]); return u ? `<a class="pg" href="${esc(u)}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>` : `<span class="pg">${esc(x[0])}</span>`; }).join('')}</div>` : ''}
-    ${rd.shots && rd.shots.length ? baHtml(rd) : ''}${rd.keep ? `<p class="keep">${esc(rd.keep)}</p>` : ''}
+    ${rd.shots && rd.shots.length ? baHtml(rd) : ''}
     ${(rd.ai || []).length ? `<h4 class="sub-h">요청에 없어서 AI가 정한 것</h4><div class="ai">${rd.ai.map(a => `<div>${esc(a[0])}<small>${esc(a[1] || '')}</small></div>`).join('')}</div>` : ''}
     ${(rd.aiDone || []).length || (rd.settings || []).length || (rd.files || []).length ? `<details class="more"><summary>AI가 확인한 것 · 설정 · 수정한 파일</summary><div class="more-b">
-      ${(rd.aiDone || []).length ? `<h4>AI가 이미 확인한 것</h4><ul>${rd.aiDone.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-      ${(rd.settings || []).length ? `<h4>관리자 설정에 따라 달라지는 것</h4><ul>${rd.settings.map(x => `<li><b style="font-weight:500;color:var(--ink)">${esc(x[0])}</b> · ${esc(x[1])}</li>`).join('')}</ul>` : ''}
-      ${(rd.files || []).length ? `<h4>퍼블리셔용 · 수정한 파일</h4><ul>${rd.files.map(x => `<li>${String(x[0]).startsWith('/') ? `<code>${esc(x[0])}</code>` : esc(x[0]) + ':'} ${esc(x[1])}</li>`).join('')}</ul>` : ''}</div></details>` : ''}`;
+      ${(rd.aiDone || []).length ? `<h4>AI가 이미 확인한 것</h4><ul class="chk">${rd.aiDone.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      ${(rd.settings || []).length ? `<h4>관리자 설정에 따라 달라지는 것</h4><ul class="set">${rd.settings.map(x => `<li><b>${esc(x[0])}</b>${esc(x[1])}</li>`).join('')}</ul>` : ''}
+      ${(rd.files || []).length ? `<h4>퍼블리셔용 · 수정한 파일</h4><ul class="files">${rd.files.map(x => `<li>${String(x[0]).startsWith('/') ? `<code>${esc(x[0])}</code>` : esc(x[0]) + ':'} ${esc(x[1])}</li>`).join('')}</ul>` : ''}</div></details>` : ''}`;
 }
 
 function view() {
