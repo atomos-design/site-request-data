@@ -343,7 +343,7 @@ function askShots(rd) {
 }
 function workHead(rd) {
   const bits = [];
-  if (rd.direct) bits.push(`<span class="wh-t">대표 스킨에 바로 반영${rd.backup ? ' · 백업 스킨 ' + esc(rd.backup) + '번' : ''}</span>`);
+  if (rd.direct) bits.push(`<span class="wh-t">대표 스킨에 바로 반영</span>`);
   return bits.length ? `<div class="wh">${bits.join('')}</div>` : '';
 }
 function roundBody(r, rd, i) {
@@ -361,7 +361,6 @@ function roundBody(r, rd, i) {
     ${(rd.extra || []).map(x => `<h4 class="sub-h">${esc(x[0])}</h4><ul class="ls">${(x[1] || []).map(y => `<li>${esc(y)}</li>`).join('')}</ul>`).join('')}
     ${rd.shots && rd.shots.length ? baHtml(rd) : ''}
     ${(rd.ai || []).length ? `<h4 class="sub-h">요청에 없어서 AI가 정한 것</h4><ul class="ls">${rd.ai.map(a => `<li>${esc(a[0])}${a[1] ? `<small>${esc(a[1])}</small>` : ''}</li>`).join('')}</ul>` : ''}
-    ${(rd.aiDone || []).length ? `<h4 class="sub-h">AI가 이미 확인한 것</h4><ul class="ls">${rd.aiDone.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${(rd.settings || []).length ? `<h4 class="sub-h">관리자 설정에 따라 달라지는 것</h4><ul class="ls">${rd.settings.map(x => `<li>${esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')}</ul>` : ''}
     ${(rd.files || []).length ? `<details class="more"><summary>퍼블리셔용 · 수정한 파일</summary><ul class="ls">${rd.files.map(x => `<li>${String(x[0]).startsWith('/') ? `<code>${esc(x[0])}</code>` : esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')}</ul></details>` : ''}`;
 }
