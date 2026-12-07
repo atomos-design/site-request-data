@@ -418,6 +418,7 @@ function nowBox(r) {
     ${doneMsg}${actions}${flash ? `<p class="done-msg" role="status">${esc(flash)}</p>` : ''}</section>`;
 }
 
+const moreBox = (title, sub, body) => `<details class="more"><summary><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="mt"><b>${esc(title)}</b><small>${sub}</small></span><span class="mb"><span class="op">펼쳐 보기</span><span class="cl">접기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>${body}</details>`;
 const keysHtml = rd => (rd.keys || []).length ? `<h4 class="cmp-sub">바뀐 것</h4><ol class="keys">${rd.keys.map((k, i) => `<li><span class="n">${i + 1}</span><span>${esc(k[0])}<small>${esc(k[1] || '')}</small></span></li>`).join('')}</ol>` : '';
 const keepItems = rd => !rd.keep ? [] : Array.isArray(rd.keep) ? rd.keep : String(rd.keep).replace(/^그대로 둔 것\s*:\s*/, '').split(/,\s*/).filter(Boolean);
 const keepHtml = rd => keepItems(rd).length ? `<h4 class="cmp-sub">바꾸지 않은 것</h4><ul class="ls">${keepItems(rd).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
@@ -447,14 +448,15 @@ function roundBody(r, rd, i) {
   if (rd.k === 'plan') return `${rd.ask ? `<p class="ask"><small>요청 내용</small>${esc(rd.ask)}</p>` : ''}${askShots(rd)}
     <h4 class="sub-h">AI가 이해한 요청</h4><p style="margin:0;font-size:15.5px">${esc(rd.understood)}</p>
     <h4 class="sub-h">바꾸기로 한 것</h4><ul class="ls">${(rd.plan || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-        ${(rd.extra || []).map(x => `<h4 class="sub-h">${esc(x[0])}</h4><ul class="ls">${(x[1] || []).map(y => `<li>${esc(y)}</li>`).join('')}</ul>`).join('')}`;
+        ${(rd.extra || []).filter(x => x[0] !== '작업 계획').map(x => `<h4 class="sub-h">${esc(x[0])}</h4><ul class="ls">${(x[1] || []).map(y => `<li>${esc(y)}</li>`).join('')}</ul>`).join('')}
+    ${(rd.extra || []).filter(x => x[0] === '작업 계획').map(x => moreBox('작업 계획', `${(x[1] || []).length}줄 · 수정할 파일과 코드 계획`, `<ul class="ls">${(x[1] || []).map(y => `<li>${esc(y)}</li>`).join('')}</ul>`)).join('')}`;
   return `${workHead(rd)}${rd.ask ? `<p class="ask"><small>요청 내용</small>${esc(rd.ask)}</p>` : ''}${askShots(rd)}
     ${shotsHtml(rd, key) || ((rd.keys || []).length || keepItems(rd).length ? `<div class="cmp"><div class="cmp-h"><h3>작업 결과</h3></div>${keysHtml(rd) + keepHtml(rd) + baHtml(rd)}</div>` : (rd.ba || []).length ? `<div class="cmp"><div class="cmp-h"><h3>작업 결과</h3></div>${baHtml(rd)}</div>` : '')}
     ${(rd.extra || []).map(x => `<h4 class="sub-h">${esc(x[0])}</h4><ul class="ls">${(x[1] || []).map(y => `<li>${esc(y)}</li>`).join('')}</ul>`).join('')}
 
     ${(rd.ai || []).length ? `<h4 class="sub-h">AI가 판단해서 정한 것</h4><ul class="ls">${rd.ai.map(a => `<li>${esc(a[0])}${a[1] ? `<small>${esc(a[1])}</small>` : ''}</li>`).join('')}</ul>` : ''}
     ${(rd.settings || []).length ? `<h4 class="sub-h">영향 주는 설정</h4><ul class="ls">${rd.settings.map(x => `<li>${esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')}</ul>` : ''}
-    ${(rd.files || []).filter(x => x[0] !== 'Aside 세션').length ? `<details class="more"><summary><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="mt"><b>코드 변경 내역</b><small>파일 ${new Set(rd.files.map(x => String(x[0])).filter(x => x.startsWith('/'))).size}개 · 바꾼 코드</small></span><span class="mb"><span class="op">펼쳐 보기</span><span class="cl">접기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul class="ls">${rd.files.filter(x => x[0] !== 'Aside 세션').map(x => `<li>${String(x[0]).startsWith('/') ? `<code>${esc(x[0])}</code>` : esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')}</ul></details>` : ''}`;
+    ${(rd.files || []).filter(x => x[0] !== 'Aside 세션').length ? moreBox('코드 변경 내역', `파일 ${new Set(rd.files.map(x => String(x[0])).filter(x => x.startsWith('/'))).size}개 · 바꾼 코드`, `<ul class="ls">${rd.files.filter(x => x[0] !== 'Aside 세션').map(x => `<li>${String(x[0]).startsWith('/') ? `<code>${esc(x[0])}</code>` : esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')}</ul>`) : ''}`;
 }
 
 function view() {
