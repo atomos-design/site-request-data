@@ -334,6 +334,9 @@ hr.sep{width:auto;margin:32px -40px 40px;height:1px;background:var(--line)}
 .more > .ls{padding:16px 22px 18px 40px!important}
 .nav button.sub{height:40px;margin-left:22px;padding-left:20px;font-size:15px;position:relative}
 .nav button.sub::before{content:"";position:absolute;left:4px;top:50%;width:8px;height:1.5px;background:#c5cad0}
+.now .open{margin:2px 0 14px;font-size:15px}
+.now .acts{justify-content:center;margin-top:28px}
+.now .btn.pri{height:42px;padding:0 20px;border-radius:10px;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -407,9 +410,9 @@ function nowBox(r) {
   const pgs = latest && (latest.pages || []).length ? latest.pages.map(x => [x[0], safeUrl(x[1])]) : latest && safeUrl(latest.preview) ? [['미리보기', safeUrl(latest.preview)]] : [];
   const open = s === '확인 필요' && pgs.length ? `<p class="open">열어 볼 페이지: ${pgs.map(x => x[1] ? `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>` : esc(x[0])).join(' · ')}</p>` : '';
   return `<section class="now" aria-labelledby="h-now"><div class="now-h"><h2 id="h-now">요청자 확인 사항</h2>
-</div>
+</div>${open}
     ${items.length ? `<ul>${items.map(o => { const on = !!checks[o.key]; return `<li class="${on ? 'on' : ''}"><button class="box" data-ck="${esc(o.key)}" aria-pressed="${on}" aria-label="끝냄 표시">${on ? ck : ''}</button><div><p>${esc(o.t)}</p>${(() => { const bits = [o.kind === 'd' ? '정해 주세요' : '', esc(o.h || ''), o.path ? '관리자 › ' + esc(o.path.join(' › ')) : ''].filter(Boolean); return bits.length ? `<small>${bits.join(' · ')}</small>` : ''; })()}</div></li>`; }).join('')}</ul>` : '<p class="now-none">남은 일이 없어요.</p>'}
-    ${doneMsg}${open}${actions}${flash ? `<p class="done-msg" role="status">${esc(flash)}</p>` : ''}</section>`;
+    ${doneMsg}${actions}${flash ? `<p class="done-msg" role="status">${esc(flash)}</p>` : ''}</section>`;
 }
 
 const keysHtml = rd => (rd.keys || []).length ? `<h4 class="cmp-sub">바뀐 것</h4><ol class="keys">${rd.keys.map((k, i) => `<li><span class="n">${i + 1}</span><span>${esc(k[0])}<small>${esc(k[1] || '')}</small></span></li>`).join('')}</ol>` : '';
