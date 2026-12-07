@@ -408,7 +408,7 @@ function nowBox(r) {
   const actions = s === '확인 필요' ? `<div class="acts"><button class="btn pri" data-a="done" ${sending ? 'disabled' : ''}>문제없어요, 확인 완료</button></div>` : '';
   const doneMsg = s === '확인 완료' ? '<p class="done-msg">확인 완료로 기록됐어요. 대표 디자인 적용 여부만 남았다면 위 목록에서 확인해 주세요.</p>' : '';
   const pgs = latest && (latest.pages || []).length ? latest.pages.map(x => [x[0], safeUrl(x[1])]) : latest && safeUrl(latest.preview) ? [['미리보기', safeUrl(latest.preview)]] : [];
-  const open = s === '확인 필요' && pgs.length ? `<p class="open">열어 볼 페이지: ${pgs.map(x => x[1] ? `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>` : esc(x[0])).join(' · ')}</p>` : '';
+  const open = s === '확인 필요' && pgs.length ? `<p class="open">확인에 참고할 페이지: ${pgs.map(x => x[1] ? `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>` : esc(x[0])).join(' · ')}</p>` : '';
   return `<section class="now" aria-labelledby="h-now"><div class="now-h"><h2 id="h-now">요청자 확인 사항</h2>
 </div>${open}
     ${items.length ? `<ul>${items.map(o => { const on = !!checks[o.key]; return `<li class="${on ? 'on' : ''}"><button class="box" data-ck="${esc(o.key)}" aria-pressed="${on}" aria-label="끝냄 표시">${on ? ck : ''}</button><div><p>${esc(o.t)}</p>${(() => { const bits = [o.kind === 'd' ? '정해 주세요' : '', esc(o.h || ''), o.path ? '관리자 › ' + esc(o.path.join(' › ')) : ''].filter(Boolean); return bits.length ? `<small>${bits.join(' · ')}</small>` : ''; })()}</div></li>`; }).join('')}</ul>` : '<p class="now-none">남은 일이 없어요.</p>'}
