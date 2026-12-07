@@ -420,7 +420,7 @@ function roundBody(r, rd, i) {
     ${(rd.extra || []).map(x => `<h4 class="sub-h">${esc(x[0])}</h4><ul class="ls">${(x[1] || []).map(y => `<li>${esc(y)}</li>`).join('')}</ul>`).join('')}
     ${rd.shots && rd.shots.length ? baHtml(rd) : ''}
     ${(rd.ai || []).length ? `<h4 class="sub-h">AI가 판단해서 정한 것</h4><ul class="ls">${rd.ai.map(a => `<li>${esc(a[0])}${a[1] ? `<small>${esc(a[1])}</small>` : ''}</li>`).join('')}</ul>` : ''}
-    ${(rd.settings || []).length ? `<h4 class="sub-h">관리자 설정에 따라 달라지는 것</h4><ul class="ls">${rd.settings.map(x => `<li>${esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')}</ul>` : ''}
+    ${(rd.settings || []).length ? `<h4 class="sub-h">영향 주는 설정</h4><ul class="ls">${rd.settings.map(x => `<li>${esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')}</ul>` : ''}
     ${(rd.files || []).filter(x => x[0] !== 'Aside 세션').length ? `<details class="more"><summary>퍼블리셔용 · 수정한 파일</summary><ul class="ls">${rd.files.filter(x => x[0] !== 'Aside 세션').map(x => `<li>${String(x[0]).startsWith('/') ? `<code>${esc(x[0])}</code>` : esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')}</ul></details>` : ''}`;
 }
 
