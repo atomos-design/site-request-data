@@ -312,8 +312,8 @@ hr.sep{width:auto;margin:32px -40px 40px;height:1px;background:var(--line)}
 <div class="app">
 <aside class="sb" aria-label="메뉴">
   <a class="logo" href="#" data-home-link><span class="mark" aria-hidden="true">A</span>ATOMOS</a>
-  <div class="proj"><b>쇼핑몰 수정 현황</b><span>카페24 스킨 수정 요청</span></div>
-  <p class="sb-l">스킨 수정 요청</p>
+  <div class="proj"><b>쇼핑몰 수정 현황</b><span>카페24 사이트 수정 요청</span></div>
+  <p class="sb-l">사이트 수정 요청</p>
   <nav class="nav" id="nav"></nav>
   <p class="sb-f">ATOMOS · 퍼블리싱</p>
 </aside>
@@ -360,7 +360,7 @@ function home() {
   const going = all.filter(r => !DONE.includes(statusOf(r)));
   const rows = flt === 'all' ? all : going;
   // 최근 기록 시각 표시는 사이드바 레이아웃에서 뺌
-  main.innerHTML = `<div class="home-h"><h1>스킨 수정 요청</h1><p>요청을 누르면 회차별 결과를 볼 수 있어요.</p></div>
+  main.innerHTML = `<div class="home-h"><h1>사이트 수정 요청</h1><p>요청을 누르면 회차별 결과를 볼 수 있어요.</p></div>
   ${rows.length ? `<div class="card"><div class="tw"><table class="tbl"><thead><tr><th>상태</th><th>요청</th><th>사이트 주소</th><th>작업 스킨</th><th>모바일 작업 스킨</th><th>처음 요청 내용</th><th>최근 회차</th><th>남은 일</th><th>마지막 기록</th></tr></thead><tbody>${rows.map(r => {
     const s = statusOf(r), first = (r.rounds || []).find(x => x.k === 'request'), lastR = (r.rounds || []).filter(x => x.k !== 'request').slice(-1)[0];
     const left = openItems(r).filter(o => !checks[o.key]).length;
@@ -453,7 +453,7 @@ const IC = {open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function chrome(r, going, all) {
   const nav = document.getElementById('nav'), crumb = document.getElementById('crumb');
   nav.innerHTML = [['open', '진행 중', going], ['all', '전체', all]].map(x => `<button data-flt="${x[0]}" aria-current="${!r && flt === x[0]}">${IC[x[0]]}<span>${x[1]}</span><em>${x[2]}</em></button>`).join('');
-  crumb.innerHTML = r ? `<button data-home>스킨 수정 요청</button><i>›</i><b>${esc(r.short || r.title)}</b>` : `<span>스킨 수정 요청</span><i>›</i><b>${flt === 'all' ? '전체' : '진행 중'}</b>`;
+  crumb.innerHTML = r ? `<button data-home>사이트 수정 요청</button><i>›</i><b>${esc(r.short || r.title)}</b>` : `<span>사이트 수정 요청</span><i>›</i><b>${flt === 'all' ? '전체' : '진행 중'}</b>`;
 }
 function render() { if (cur && REQ.some(r => r.id === cur)) view(); else home(); }
 
