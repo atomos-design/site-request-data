@@ -422,10 +422,10 @@ function home() {
   const rows = flt === 'all' ? all : flt === 'done' ? all.filter(r => DONE.includes(statusOf(r))) : going;
   // 최근 기록 시각 표시는 사이드바 레이아웃에서 뺌
   main.innerHTML = `<div class="home-h"><h1>사이트 수정 요청</h1><p>요청을 누르면 회차별 결과를 볼 수 있어요.</p></div>
-  ${rows.length ? `<div class="card"><div class="tw"><table class="tbl"><thead><tr><th>상태</th><th>요청</th><th>사이트 주소</th><th>작업 스킨</th><th>모바일 작업 스킨</th><th>마지막 기록</th></tr></thead><tbody>${rows.map(r => {
+  ${rows.length ? `<div class="card"><div class="tw"><table class="tbl"><thead><tr><th>상태</th><th>요청</th><th>요청자</th><th>사이트 주소</th><th>작업 스킨</th><th>모바일 작업 스킨</th><th>마지막 기록</th></tr></thead><tbody>${rows.map(r => {
     const s = statusOf(r), first = (r.rounds || []).find(x => x.k === 'request'), lastR = (r.rounds || []).filter(x => x.k !== 'request').slice(-1)[0];
     const left = openItems(r).filter(o => !checks[o.key]).length;
-    return `<tr data-req="${esc(r.id)}" tabindex="0"><td class="nw"><span class="pill ${STAT[s] || ''}">${esc(s)}</span></td><td class="t"><b>${esc(r.short)}</b><small>${esc(r.mall)}</small></td><td class="nw">${esc(r.site)}</td><td class="cnt">${esc(r.skin)}</td><td class="cnt">${esc(r.mskin || '')}</td><td class="nw">${esc(fmt(lastAt(r)))}</td></tr>`; }).join('')}</tbody></table></div></div>`
+    return `<tr data-req="${esc(r.id)}" tabindex="0"><td class="nw"><span class="pill ${STAT[s] || ''}">${esc(s)}</span></td><td class="t"><b>${esc(r.short)}</b><small>${esc(r.mall)}</small></td><td class="nw">${esc(r.requester || '')}</td><td class="nw">${esc(r.site)}</td><td class="cnt">${esc(r.skin)}</td><td class="cnt">${esc(r.mskin || '')}</td><td class="nw">${esc(fmt(lastAt(r)))}</td></tr>`; }).join('')}</tbody></table></div></div>`
     : '<div class="card"><p class="msg">' + (all.length ? (flt === 'done' ? '완료된 요청이 없어요.' : '진행 중인 요청이 없어요.') : '아직 기록된 요청이 없어요.') + '</p></div>'}`;
   chrome(null, going.length, all.length);
 }
@@ -497,7 +497,7 @@ function view() {
   const curI = rounds.filter(x => x.k !== 'request').slice(-1)[0];
   main.innerHTML = `<div class="dcard"><div class="meta"><span class="pill ${STAT[s] || ''}">${esc(s)}</span></div>
   <h1>${esc(r.title)}</h1>
-  <dl class="facts"><div><dt>쇼핑몰</dt><dd>${esc(r.mall)} <span>${esc(String(r.site || '').replace('.cafe24.com', ''))}</span></dd></div><div><dt>작업한 스킨</dt><dd>${esc(r.skin)}번${r.mskin ? ' · 모바일 ' + esc(r.mskin) + '번' : ''}${r.live && String(r.live) !== String(r.skin) ? ' <span>(복사본)</span>' : r.live ? ' <span>(대표 스킨)</span>' : ''}</dd></div></dl>
+  <dl class="facts">${r.requester ? `<div><dt>요청자</dt><dd>${esc(r.requester)}</dd></div>` : ''}<div><dt>쇼핑몰</dt><dd>${esc(r.mall)} <span>${esc(String(r.site || '').replace('.cafe24.com', ''))}</span></dd></div><div><dt>작업한 스킨</dt><dd>${esc(r.skin)}번${r.mskin ? ' · 모바일 ' + esc(r.mskin) + '번' : ''}${r.live && String(r.live) !== String(r.skin) ? ' <span>(복사본)</span>' : r.live ? ' <span>(대표 스킨)</span>' : ''}</dd></div></dl>
   <hr class="sep">
   ${(() => { const asc = tl.slice().reverse(); const newest = asc.filter(x => x.k !== 'request').slice(-1)[0] || asc[asc.length - 1]; const pick = open[r.id] != null && asc.some(x => String(x.i) === open[r.id]) ? open[r.id] : String((newest || {}).i);
     const sel = asc.find(x => String(x.i) === pick) || asc[0];
