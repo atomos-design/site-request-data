@@ -354,7 +354,8 @@ function roundBody(r, rd, i) {
     <h4 class="sub-h">AI가 이해한 요청</h4><p style="margin:0;font-size:15.5px">${esc(rd.understood)}</p>
     <h4 class="sub-h">바꾸기로 한 것</h4><ul class="ls">${(rd.plan || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
     ${(rd.decided || []).length ? `<h4 class="sub-h">작업 전에 정한 것</h4><div class="chips">${rd.decided.map(d => `<span class="chip">${esc(d[0])} <b>${esc(d[1])}</b></span>`).join('')}</div>` : ''}
-    ${rd.differ ? `<h4 class="sub-h">요청과 다르게 하는 것</h4><p style="margin:0;font-size:15px;color:var(--ink2)">${esc(rd.differ)}</p>` : ''}`;
+    ${rd.differ ? `<h4 class="sub-h">요청과 다르게 하는 것</h4><p style="margin:0;font-size:15px;color:var(--ink2)">${esc(rd.differ)}</p>` : ''}
+    ${(rd.extra || []).map(x => `<h4 class="sub-h">${esc(x[0])}</h4><ul class="ls">${(x[1] || []).map(y => `<li>${esc(y)}</li>`).join('')}</ul>`).join('')}`;
   return `${workHead(rd)}${rd.ask ? `<p class="ask"><small>요청</small>${esc(rd.ask)}</p>` : ''}${askShots(rd)}
     ${shotsHtml(rd, key) || ((rd.keys || []).length || keepItems(rd).length ? `<div class="cmp"><div class="cmp-h"><h3>작업 결과</h3></div>${keysHtml(rd) + keepHtml(rd) + baHtml(rd)}</div>` : baHtml(rd))}
     ${(rd.extra || []).map(x => `<h4 class="sub-h">${esc(x[0])}</h4><ul class="ls">${(x[1] || []).map(y => `<li>${esc(y)}</li>`).join('')}</ul>`).join('')}
