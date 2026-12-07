@@ -453,7 +453,7 @@ function roundBody(r, rd, i) {
   const key = r.id + ':' + i;
   if (rd.k === 'request') return `<p class="ask"><small>최초 요청</small>${esc(rd.ask)}</p>${askShots(rd)}${rd.note ? `<h4 class="sub-h">참고 내용</h4><p style="margin:0;font-size:15.5px;line-height:1.7;color:var(--ink2);white-space:pre-line">${esc(rd.note)}</p>` : ''}`;
   if (rd.k === 'action') { const nl = r.live && String(r.live) !== String(r.skin);
-    return `<div class="done-box"><b>${esc(fmt(rd.atMs || 0))} 요청자가 확인 완료했어요</b><p>작업 결과에 더 고칠 게 없다고 확인한 기록이에요.</p></div>${nl ? `<h4 class="sub-h">실제 쇼핑몰에 반영하기</h4><ul class="ls"><li>${esc(r.skin)}번 스킨은 작업용 복사본이라, 아직 손님에게는 지금 쇼핑몰(대표 스킨 ${esc(r.live)}번) 화면이 보여요.<small>관리자 › 디자인 › 디자인 보관함에서 ${esc(r.skin)}번 스킨을 대표 디자인으로 적용하면 실제 쇼핑몰에 반영돼요.</small></li></ul>` : ''}`; }
+    return `<div class="done-box"><b>${esc(fmt(rd.atMs || 0))} 요청자가 확인 완료했어요</b></div>${nl ? `<h4 class="sub-h">실제 쇼핑몰에 반영하기</h4><p style="margin:0;font-size:15.5px;line-height:1.7">관리자 › 디자인 › 디자인 보관함에서 ${esc(r.skin)}번 스킨을 대표 디자인으로 적용하면 실제 쇼핑몰에 반영돼요.</p>` : ''}`; }
   if (rd.k === 'plan') return `${rd.ask ? `<p class="ask"><small>요청 내용</small>${esc(rd.ask)}</p>` : ''}${askShots(rd)}
     <h4 class="sub-h">AI가 이해한 요청</h4><p style="margin:0;font-size:15.5px">${esc(rd.understood)}</p>
     <h4 class="sub-h">바꾸기로 한 것</h4><ul class="ls">${(rd.plan || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
