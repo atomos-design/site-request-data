@@ -332,6 +332,8 @@ hr.sep{width:auto;margin:32px -40px 40px;height:1px;background:var(--line)}
 .more .cl,.more[open] .op{display:none}.more[open] .cl{display:inline}
 .more[open] summary{border-bottom:1px solid var(--line);border-radius:14px 14px 0 0!important}
 .more > .ls{padding:16px 22px 18px 40px!important}
+.nav button.sub{height:40px;margin-left:22px;padding-left:20px;font-size:15px;position:relative}
+.nav button.sub::before{content:"";position:absolute;left:4px;top:50%;width:8px;height:1.5px;background:#c5cad0}
 </style>
 </head>
 <body>
@@ -359,7 +361,7 @@ const fmt = ms => { const d = new Date(ms); return (d.getMonth() + 1) + '/' + d.
 const STAT = {'확인 필요':'', '작업 중':'wait', '확인 완료':'ok', '적용 완료':'ok', '퍼블리셔 검토':'wait', '입력 확인 필요':'', '로그인 실패':'wait'};
 const DONE = ['확인 완료', '적용 완료'];
 
-let REQ = [], ACT = [], checks = {}, cur = null, open = {}, vw = {}, sending = false, flash = '', flt = 'open';
+let REQ = [], ACT = [], checks = {}, cur = null, open = {}, vw = {}, sending = false, flash = '', flt = 'all';
 
 const reqOf = () => REQ.find(r => r.id === cur) || REQ[0];
 const works = r => (r.rounds || []).filter(x => x.k === 'work');
@@ -478,8 +480,9 @@ const IC = {open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
   all: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'};
 function chrome(r, going, all) {
   const nav = document.getElementById('nav'), crumb = document.getElementById('crumb');
-  nav.innerHTML = [['open', '진행 중', going], ['all', '전체', all]].map(x => `<button data-flt="${x[0]}" aria-current="${!r && flt === x[0]}">${IC[x[0]]}<span>${x[1]}</span><em>${x[2]}</em></button>`).join('');
-  crumb.innerHTML = r ? `<button data-home>사이트 수정 요청</button><i>›</i><b>${esc(r.short || r.title)}</b>` : `<span>사이트 수정 요청</span><i>›</i><b>${flt === 'all' ? '전체' : '진행 중'}</b>`;
+  nav.innerHTML = `<button data-flt="all" aria-current="${!r && flt === 'all'}">${IC.all}<span>전체</span><em>${all}</em></button>
+    <button class="sub" data-flt="open" aria-current="${!r && flt === 'open'}"><span>진행 중</span><em>${going}</em></button>`;
+  crumb.innerHTML = r ? `<button data-home>사이트 수정 요청</button><i>›</i><b>${esc(r.short || r.title)}</b>` : `<span>사이트 수정 요청</span><i>›</i>${flt === 'all' ? '<b>전체</b>' : '<span>전체</span><i>›</i><b>진행 중</b>'}`;
 }
 function render() { if (cur && REQ.some(r => r.id === cur)) view(); else home(); }
 
@@ -495,7 +498,7 @@ async function sendDone() {
 }
 
 document.addEventListener('click', e => {
-  if (e.target.closest('[data-home-link]')) { e.preventDefault(); flt = 'open'; cur = null; try { history.replaceState(null, '', location.pathname); } catch (x) {} render(); window.scrollTo(0, 0); return; }
+  if (e.target.closest('[data-home-link]')) { e.preventDefault(); flt = 'all'; cur = null; try { history.replaceState(null, '', location.pathname); } catch (x) {} render(); window.scrollTo(0, 0); return; }
   const t = e.target.closest('button, tr[data-req]'); if (!t) return;
   if (t.hasAttribute('data-home')) { cur = null; try { history.replaceState(null, '', location.pathname); } catch (x) {} render(); window.scrollTo(0, 0); return; }
   if (t.dataset.flt) { flt = t.dataset.flt; cur = null; try { history.replaceState(null, '', location.pathname); } catch (x) {} home(); window.scrollTo(0, 0); return; }
