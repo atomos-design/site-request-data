@@ -340,10 +340,19 @@ hr.sep{width:auto;margin:32px -40px 40px;height:1px;background:var(--line)}
 .cmp .ba{margin-top:6px;border-top:1px solid #e5e8eb}
 .cmp .ba div{border-bottom-color:#e5e8eb}
 .pane .more .ls{max-width:none}
-.tabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));overflow:visible}
-.tab{padding:7px 12px;text-align:center}
-.tab .tx{flex-wrap:wrap;justify-content:center;gap:0 6px}
-.tab b{white-space:normal}
+.tabs{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scroll-behavior:smooth}
+.tab{flex:1 0 auto;padding:7px 16px;white-space:nowrap}
+.tabs.over.l{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48px);mask-image:linear-gradient(90deg,transparent 0,#000 48px)}
+.tabs.over.r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.tabs.over.l.r{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 48px,#000 calc(100% - 48px),transparent)}
+.hist-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.hist-h h2{margin:0!important}
+.tnav{display:flex;align-items:center;gap:6px}
+.tnav[hidden]{display:none}
+.tcnt{font-size:13px;color:var(--ink3);margin-right:4px}
+.tar{display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid #d1d6db;border-radius:9px;background:#fff;color:var(--ink2)}
+.tar svg{width:16px;height:16px}
+.tar:disabled{color:#c5cad0;border-color:var(--line);cursor:default}
 .done-box{padding:18px 20px;border-radius:14px;background:var(--bwash);color:var(--bdeep)}
 .done-box b{font-size:16px;font-weight:600}
 .done-box p{margin:4px 0 0;font-size:14.5px;color:var(--ink2)}
@@ -485,18 +494,28 @@ function view() {
   <h1>${esc(r.title)}</h1>
   <dl class="facts"><div><dt>쇼핑몰</dt><dd>${esc(r.mall)} <span>${esc(String(r.site || '').replace('.cafe24.com', ''))}</span></dd></div><div><dt>작업한 스킨</dt><dd>${esc(r.skin)}번${r.mskin ? ' · 모바일 ' + esc(r.mskin) + '번' : ''}${r.live && String(r.live) !== String(r.skin) ? ' <span>(복사본)</span>' : r.live ? ' <span>(대표 스킨)</span>' : ''}</dd></div></dl>
   <hr class="sep">
-  ${(() => { const asc = tl.slice().reverse(); const pick = open[r.id] != null && asc.some(x => String(x.i) === open[r.id]) ? open[r.id] : String((curI || asc[asc.length - 1] || {}).i);
+  ${(() => { const asc = tl.slice().reverse(); const newest = asc.filter(x => x.k !== 'request').slice(-1)[0] || asc[asc.length - 1]; const pick = open[r.id] != null && asc.some(x => String(x.i) === open[r.id]) ? open[r.id] : String((newest || {}).i);
     const sel = asc.find(x => String(x.i) === pick) || asc[0];
     const tag = {request: '요청', plan: '기획', work: '작업 결과', action: '요청자'};
-    return `<section class="hist" aria-labelledby="h-hist"><h2 id="h-hist">작업 기록</h2>
-    <div class="tabs" role="tablist">${asc.map(rd => { const on = sel && rd.i === sel.i; const isCur = curI && rd.i === curI.i;
+    return `<section class="hist" aria-labelledby="h-hist"><div class="hist-h"><h2 id="h-hist">작업 기록</h2><div class="tnav" hidden><span class="tcnt">${asc.length}개 중 ${asc.indexOf(sel) + 1}번째</span><button class="tar" data-step="-1" aria-label="이전 회차" ${asc.indexOf(sel) <= 0 ? 'disabled' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="tar" data-step="1" aria-label="다음 회차" ${asc.indexOf(sel) >= asc.length - 1 ? 'disabled' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="tabs" role="tablist">${asc.map(rd => { const on = sel && rd.i === sel.i; const isCur = newest && rd.i === newest.i;
       const sub = isCur ? `${esc(fmt(rd.atMs || 0).split(" ")[0])} · 최신` : on ? esc(fmt(rd.atMs || 0)) : '';
       return `<button role="tab" class="tab${on ? ' on' : ''}${isCur ? ' cur' : ''}" aria-selected="${on}" data-tab="${esc(String(rd.i))}" title="${esc(tag[rd.k] || '')} · ${esc(fmt(rd.atMs || 0))}">${isCur ? '<span class="dot" aria-hidden="true"></span>' : ''}<span class="tx"><b>${esc(rd.name)}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`; }).join('')}</div>
     ${(() => { const last = curI || asc[asc.length - 1]; const isLast = sel && last && sel.i === last.i;
       return sel ? `<div class="pane" role="tabpanel">${sel.stop ? `<p class="stop"><b>작업이 멈췄어요</b>${esc(sel.stop)}</p>` : ''}${(() => { const body = roundBody(r, sel, sel.i); if (!isLast) return body; const at = body.indexOf('<details class="more">'); return at < 0 ? body + nowBox(r) : body.slice(0, at) + nowBox(r) + body.slice(at); })()}</div>` : ''; })()}</section>`; })()}</div>`;
   const all = REQ.length, going = REQ.filter(x => !DONE.includes(statusOf(x))).length;
   chrome(r, going, all);
+  fitTabs();
 }
+function fitTabs() {
+  const tb = document.querySelector('.tabs'), nv = document.querySelector('.tnav'); if (!tb || !nv) return;
+  const over = tb.scrollWidth > tb.clientWidth + 2; nv.hidden = !over; tb.classList.toggle('over', over);
+  const on = tb.querySelector('.tab.on'); if (over && on) tb.scrollLeft = on.offsetLeft - (tb.clientWidth - on.offsetWidth) / 2;
+  edge(tb);
+}
+function edge(tb) { tb.classList.toggle('l', tb.scrollLeft > 4); tb.classList.toggle('r', tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 4); }
+window.addEventListener('resize', () => { if (cur) fitTabs(); });
+document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('tabs')) edge(e.target); }, true);
 const IC = {open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>',
   all: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'};
 function chrome(r, going, all) {
@@ -525,6 +544,7 @@ document.addEventListener('click', e => {
   if (t.hasAttribute('data-home')) { cur = null; try { history.replaceState(null, '', location.pathname); } catch (x) {} render(); window.scrollTo(0, 0); return; }
   if (t.dataset.flt) { flt = t.dataset.flt; cur = null; try { history.replaceState(null, '', location.pathname); } catch (x) {} home(); window.scrollTo(0, 0); return; }
   if (t.dataset.req) { delete open[t.dataset.req]; cur = t.dataset.req; flash = ''; try { history.replaceState(null, '', '#' + cur); } catch (x) {} render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.step) { const tabs = [...document.querySelectorAll('.tab')]; const k = tabs.findIndex(x => x.classList.contains('on')) + Number(t.dataset.step); if (tabs[k]) tabs[k].click(); return; }
   if (t.dataset.tab) { open[cur] = t.dataset.tab; try { history.replaceState(null, '', '#' + cur + '/' + t.dataset.tab); } catch (x) {} view(); return; }
   if (t.dataset.vw) { vw[t.dataset.vw] = t.dataset.v; view(); return; }
   if (t.dataset.ck) { const k = t.dataset.ck; if (checks[k]) delete checks[k]; else checks[k] = 1; saveChecks(); view(); return; }
