@@ -86,7 +86,7 @@
       ]
      ],
      [
-      "작업 계획 (퍼블리셔용)",
+      "작업 계획",
       [
        "/components/product_option.html: <!-- 재입고알림버튼 --> .wrapRestockSms 블록을 <!--카카오 가입유도 버튼 --> div[df-banner-code=\"kakao-login-benefit\"][module=\"member_login\"] 앞으로 이동 (모듈 이동 없음)",
        "같은 파일 카카오 블록: div(module, df-banner-code)와 <a href=\"{#href}\" class=\"kakao_login_btn\" df-banner-clone>는 유지하고 {#item}(배너 이미지)만 카카오 심볼 SVG + 문구 span으로 교체",
@@ -301,7 +301,7 @@
       ]
      ],
      [
-      "작업 계획 (퍼블리셔용)",
+      "작업 계획",
       [
        "/components/css/fix_infoarea.css: .wrapRestockSms margin-bottom 4px → 8px. .wrapRestockSms .btnRestockSms(같은 규칙이 두 번 들어 있음)를 하나로 정리하고 height 42px, padding 0 16px, font-size 14px, justify-content center, position relative, box-sizing border-box로 고침. .wrapRestockSms .btnRestockSms img(두 번 들어 있음) 정리 후 position absolute, right 12px, 세로 가운데",
        "네이버페이 여백: #NaverChk_Button .npay_storebtn_bx .npay_button_box의 padding 0 16px → 0 20px (기존 규칙을 직접 고침, 기존 !important 유지)",
