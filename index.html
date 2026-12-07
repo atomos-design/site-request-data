@@ -337,6 +337,8 @@ hr.sep{width:auto;margin:32px -40px 40px;height:1px;background:var(--line)}
 .now .open{margin:2px 0 14px;font-size:15px}
 .now .acts{justify-content:center;margin-top:28px}
 .now .btn.pri{height:42px;padding:0 20px;border-radius:10px;font-size:14.5px}
+.cmp .ba{margin-top:6px;border-top:1px solid #e5e8eb}
+.cmp .ba div{border-bottom-color:#e5e8eb}
 </style>
 </head>
 <body>
@@ -412,21 +414,21 @@ function nowBox(r) {
   const open = s === '확인 필요' && pgs.length ? `<p class="open">확인에 참고할 페이지: ${pgs.map(x => x[1] ? `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>` : esc(x[0])).join(' · ')}</p>` : '';
   return `<section class="now" aria-labelledby="h-now"><div class="now-h"><h2 id="h-now">요청자 확인 사항</h2>
 </div>${open}
-    ${items.length ? `<ul>${items.map(o => { const on = !!checks[o.key]; return `<li class="${on ? 'on' : ''}"><button class="box" data-ck="${esc(o.key)}" aria-pressed="${on}" aria-label="끝냄 표시">${on ? ck : ''}</button><div><p>${esc(o.t)}</p>${(() => { const bits = [o.kind === 'd' ? '정해 주세요' : '', esc(o.h || ''), o.path ? '관리자 › ' + esc(o.path.join(' › ')) : ''].filter(Boolean); return bits.length ? `<small>${bits.join(' · ')}</small>` : ''; })()}</div></li>`; }).join('')}</ul>` : '<p class="now-none">남은 일이 없어요.</p>'}
+    ${items.length ? `<ul>${items.map(o => { const on = !!checks[o.key]; return `<li class="${on ? 'on' : ''}"><button class="box" data-ck="${esc(o.key)}" aria-pressed="${on}" aria-label="끝냄 표시">${on ? ck : ''}</button><div><p>${esc(o.t)}</p>${(() => { const pth = (o.path || []).filter(x => x !== '관리자'); const bits = [o.h && o.h !== o.t ? esc(o.h) : '', pth.length ? '관리자 › ' + esc(pth.join(' › ')) : ''].filter(Boolean); return bits.length ? `<small>${bits.join(' · ')}</small>` : ''; })()}</div></li>`; }).join('')}</ul>` : '<p class="now-none">남은 일이 없어요.</p>'}
     ${doneMsg}${actions}${flash ? `<p class="done-msg" role="status">${esc(flash)}</p>` : ''}</section>`;
 }
 
 const keysHtml = rd => (rd.keys || []).length ? `<h4 class="cmp-sub">바뀐 것</h4><ol class="keys">${rd.keys.map((k, i) => `<li><span class="n">${i + 1}</span><span>${esc(k[0])}<small>${esc(k[1] || '')}</small></span></li>`).join('')}</ol>` : '';
 const keepItems = rd => !rd.keep ? [] : Array.isArray(rd.keep) ? rd.keep : String(rd.keep).replace(/^그대로 둔 것\s*:\s*/, '').split(/,\s*/).filter(Boolean);
 const keepHtml = rd => keepItems(rd).length ? `<h4 class="cmp-sub">바꾸지 않은 것</h4><ul class="ls">${keepItems(rd).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-const baHtml = rd => (rd.ba || []).length ? `<div class="ba">${rd.ba.map(b => `<div><span>${esc(b[0])}</span><s>${esc(b[1])}</s><span aria-hidden="true">→</span><b>${esc(b[2])}</b></div>`).join('')}</div>` : '';
+const baHtml = rd => (rd.ba || []).length ? `<h4 class="cmp-sub">숫자로 보면</h4><div class="ba">${rd.ba.map(b => `<div><span>${esc(b[0])}</span><s>${esc(b[1])}</s><span aria-hidden="true">→</span><b>${esc(b[2])}</b></div>`).join('')}</div>` : '';
 function shotsHtml(rd, key) {
   const sh = rd.shots || []; if (!sh.length) return '';
   const v = vw[key] && sh.find(x => x.view === vw[key]) ? vw[key] : sh[0].view, s = sh.find(x => x.view === v);
   return `<div class="cmp"><div class="cmp-h"><h3>작업 결과 화면</h3>${sh.length > 1 ? `<div class="seg">${sh.map(x => `<button data-vw="${esc(key)}" data-v="${esc(x.view)}" aria-pressed="${x.view === v}">${x.view === 'p' ? 'PC' : '모바일'}</button>`).join('')}</div>` : `<span class="note">${s.view === 'p' ? 'PC' : '모바일'} 화면</span>`}</div>
     <div class="shots"><figure><figcaption><b>작업 전 (${esc(s.beforeLabel)}${s.beforeSub ? ' · ' + esc(s.beforeSub) : ''})</b></figcaption><div class="frame"><img src="${esc(safeUrl(s.before))}" alt="${esc(s.beforeLabel)} 화면"></div></figure>
     <figure class="after"><figcaption><b>작업 후 (${esc(String(s.afterSub || '').replace(/^스킨 (\d+)번$/, '$1번 스킨'))})</b></figcaption><div class="frame"><img src="${esc(safeUrl(s.after))}" alt="${esc(s.afterLabel)} 화면">${(s.pins || []).map((t, i) => `<span class="pin" style="top:${Number(t) || 0}%">${i + 1}</span>`).join('')}</div></figure></div>
-    ${keysHtml(rd)}${keepHtml(rd)}</div>`;
+    ${keysHtml(rd)}${keepHtml(rd)}${baHtml(rd)}</div>`;
 }
 
 function askShots(rd) {
@@ -449,9 +451,9 @@ function roundBody(r, rd, i) {
     ${rd.differ ? `<h4 class="sub-h">요청과 다르게 하는 것</h4><p style="margin:0;font-size:15px;color:var(--ink2)">${esc(rd.differ)}</p>` : ''}
     ${(rd.extra || []).map(x => `<h4 class="sub-h">${esc(x[0])}</h4><ul class="ls">${(x[1] || []).map(y => `<li>${esc(y)}</li>`).join('')}</ul>`).join('')}`;
   return `${workHead(rd)}${rd.ask ? `<p class="ask"><small>요청 내용</small>${esc(rd.ask)}</p>` : ''}${askShots(rd)}
-    ${shotsHtml(rd, key) || ((rd.keys || []).length || keepItems(rd).length ? `<div class="cmp"><div class="cmp-h"><h3>작업 결과</h3></div>${keysHtml(rd) + keepHtml(rd) + baHtml(rd)}</div>` : baHtml(rd))}
+    ${shotsHtml(rd, key) || ((rd.keys || []).length || keepItems(rd).length ? `<div class="cmp"><div class="cmp-h"><h3>작업 결과</h3></div>${keysHtml(rd) + keepHtml(rd) + baHtml(rd)}</div>` : (rd.ba || []).length ? `<div class="cmp"><div class="cmp-h"><h3>작업 결과</h3></div>${baHtml(rd)}</div>` : '')}
     ${(rd.extra || []).map(x => `<h4 class="sub-h">${esc(x[0])}</h4><ul class="ls">${(x[1] || []).map(y => `<li>${esc(y)}</li>`).join('')}</ul>`).join('')}
-    ${rd.shots && rd.shots.length ? baHtml(rd) : ''}
+
     ${(rd.ai || []).length ? `<h4 class="sub-h">AI가 판단해서 정한 것</h4><ul class="ls">${rd.ai.map(a => `<li>${esc(a[0])}${a[1] ? `<small>${esc(a[1])}</small>` : ''}</li>`).join('')}</ul>` : ''}
     ${(rd.settings || []).length ? `<h4 class="sub-h">영향 주는 설정</h4><ul class="ls">${rd.settings.map(x => `<li>${esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')}</ul>` : ''}
     ${(rd.files || []).filter(x => x[0] !== 'Aside 세션').length ? `<details class="more"><summary><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="mt"><b>코드 변경 내역</b><small>파일 ${new Set(rd.files.map(x => String(x[0])).filter(x => x.startsWith('/'))).size}개 · 바꾼 코드</small></span><span class="mb"><span class="op">펼쳐 보기</span><span class="cl">접기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary><ul class="ls">${rd.files.filter(x => x[0] !== 'Aside 세션').map(x => `<li>${String(x[0]).startsWith('/') ? `<code>${esc(x[0])}</code>` : esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')}</ul></details>` : ''}`;
@@ -507,17 +509,18 @@ document.addEventListener('click', e => {
   if (t.hasAttribute('data-home')) { cur = null; try { history.replaceState(null, '', location.pathname); } catch (x) {} render(); window.scrollTo(0, 0); return; }
   if (t.dataset.flt) { flt = t.dataset.flt; cur = null; try { history.replaceState(null, '', location.pathname); } catch (x) {} home(); window.scrollTo(0, 0); return; }
   if (t.dataset.req) { cur = t.dataset.req; flash = ''; try { history.replaceState(null, '', '#' + cur); } catch (x) {} render(); window.scrollTo(0, 0); return; }
-  if (t.dataset.tab) { open[cur] = t.dataset.tab; view(); return; }
+  if (t.dataset.tab) { open[cur] = t.dataset.tab; try { history.replaceState(null, '', '#' + cur + '/' + t.dataset.tab); } catch (x) {} view(); return; }
   if (t.dataset.vw) { vw[t.dataset.vw] = t.dataset.v; view(); return; }
   if (t.dataset.ck) { const k = t.dataset.ck; if (checks[k]) delete checks[k]; else checks[k] = 1; saveChecks(); view(); return; }
   if (t.dataset.a === 'done') sendDone();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('tr[data-req]')) e.target.click(); });
-window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); cur = REQ.some(r => r.id === h) ? h : null; render(); });
+function readHash() { const [id, tab] = decodeURIComponent(location.hash.slice(1)).split('/'); if (id && tab != null && tab !== '') open[id] = tab; return id || ''; }
+window.addEventListener('hashchange', () => { const h = readHash(); cur = REQ.some(r => r.id === h) ? h : null; render(); });
 
 async function start() {
   try { checks = JSON.parse(localStorage.getItem('checks') || '{}') || {}; } catch (e) { checks = {}; }
-  const h = decodeURIComponent(location.hash.slice(1)); if (h) cur = h;
+  const h = readHash(); if (h) cur = h;
   try {
     const r = await fetch(DATA + 'data/requests.json?t=' + Date.now(), {cache: 'no-store'});
     if (!r.ok) throw new Error(r.status);
