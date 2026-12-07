@@ -444,7 +444,7 @@ function view() {
       const sub = isCur ? `${esc(fmt(rd.atMs || 0))} · 최신` : on ? esc(fmt(rd.atMs || 0)) : '';
       return `<button role="tab" class="tab${on ? ' on' : ''}${isCur ? ' cur' : ''}" aria-selected="${on}" data-tab="${esc(String(rd.i))}" title="${esc(tag[rd.k] || '')} · ${esc(fmt(rd.atMs || 0))}">${isCur ? '<span class="dot" aria-hidden="true"></span>' : ''}<span class="tx"><b>${esc(rd.name)}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`; }).join('')}</div>
     ${(() => { const last = curI || asc[asc.length - 1]; const isLast = sel && last && sel.i === last.i;
-      return sel ? `<div class="pane" role="tabpanel">${!isLast && last ? `<p class="go-now">요청자 확인 사항은 <button class="lnk" data-tab="${esc(String(last.i))}">${esc(last.name)}</button> 탭 맨 아래에 있어요.</p>` : ''}${sel.stop ? `<p class="stop"><b>작업이 멈췄어요</b>${esc(sel.stop)}</p>` : ''}${(() => { const body = roundBody(r, sel, sel.i); if (!isLast) return body; const at = body.indexOf('<details class="more">'); return at < 0 ? body + nowBox(r) : body.slice(0, at) + nowBox(r) + body.slice(at); })()}</div>` : ''; })()}</section>`; })()}</div>`;
+      return sel ? `<div class="pane" role="tabpanel">${sel.stop ? `<p class="stop"><b>작업이 멈췄어요</b>${esc(sel.stop)}</p>` : ''}${(() => { const body = roundBody(r, sel, sel.i); if (!isLast) return body; const at = body.indexOf('<details class="more">'); return at < 0 ? body + nowBox(r) : body.slice(0, at) + nowBox(r) + body.slice(at); })()}</div>` : ''; })()}</section>`; })()}</div>`;
   const all = REQ.length, going = REQ.filter(x => !DONE.includes(statusOf(x))).length;
   chrome(r, going, all);
 }
