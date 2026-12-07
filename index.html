@@ -292,7 +292,8 @@ function openItems(r) {
 
 function home() {
   const main = document.getElementById('main'); main.className = 'home';
-  const all = REQ.slice().sort((a, b) => lastAt(b) - lastAt(a));
+  const reqAt = r => ((r.rounds || [])[0] || {}).atMs || 0;
+  const all = REQ.slice().sort((a, b) => reqAt(b) - reqAt(a));
   const going = all.filter(r => !DONE.includes(statusOf(r)));
   const rows = flt === 'all' ? all : going;
   const at = all.map(lastAt); document.getElementById('upd').textContent = at.length ? '최근 기록 ' + fmt(Math.max(...at)) : '';
