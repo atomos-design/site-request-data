@@ -257,6 +257,8 @@ a.pg:hover{background:var(--bhover)}
 .ask{margin:0 0 32px!important;padding:2px 0 2px 16px!important;border-left:3px solid var(--ink)!important;border-radius:0!important;background:none!important;max-width:760px}
 .ask small{display:block;margin-bottom:6px;font-size:17px;font-weight:600;color:var(--ink)}
 .pane .ask{font-size:16px!important;line-height:1.7}
+.now{margin:56px 0 8px!important;padding:28px 0 0!important;border-top:2px solid var(--ink)!important}
+.now-h h2{font-size:19px!important;font-weight:600;letter-spacing:-.02em}
 /* 레이아웃: 왼쪽 사이드바 + 위쪽 경로 줄 + 회색 본문 */
 body{background:#f4f5f7}
 .app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
@@ -379,8 +381,8 @@ function nowBox(r) {
   const pgs = latest && (latest.pages || []).length ? latest.pages.map(x => [x[0], safeUrl(x[1])]) : latest && safeUrl(latest.preview) ? [['미리보기', safeUrl(latest.preview)]] : [];
   const open = s === '확인 필요' && pgs.length ? `<p class="open">열어 볼 페이지: ${pgs.map(x => x[1] ? `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>` : esc(x[0])).join(' · ')}</p>` : '';
   return `<section class="now" aria-labelledby="h-now"><div class="now-h"><h2 id="h-now">요청자 확인 사항</h2>
-    <div class="nums"><span><em>${nT}</em>확인할 것</span><span><em>${nD}</em>정할 것</span></div></div>
-    ${items.length ? `<ul>${items.map(o => { const on = !!checks[o.key]; return `<li class="${on ? 'on' : ''}"><button class="box" data-ck="${esc(o.key)}" aria-pressed="${on}" aria-label="끝냄 표시">${on ? ck : ''}</button><div><p>${esc(o.t)}</p><small>${o.kind === 'd' ? '정해 주세요 · ' : ''}${esc(o.h || '')}${o.path ? ' · 관리자 › ' + esc(o.path.join(' › ')) : ''}</small></div></li>`; }).join('')}</ul>` : '<p class="now-none">남은 일이 없어요.</p>'}
+</div>
+    ${items.length ? `<ul>${items.map(o => { const on = !!checks[o.key]; return `<li class="${on ? 'on' : ''}"><button class="box" data-ck="${esc(o.key)}" aria-pressed="${on}" aria-label="끝냄 표시">${on ? ck : ''}</button><div><p>${esc(o.t)}</p>${(() => { const bits = [o.kind === 'd' ? '정해 주세요' : '', esc(o.h || ''), o.path ? '관리자 › ' + esc(o.path.join(' › ')) : ''].filter(Boolean); return bits.length ? `<small>${bits.join(' · ')}</small>` : ''; })()}</div></li>`; }).join('')}</ul>` : '<p class="now-none">남은 일이 없어요.</p>'}
     ${doneMsg}${open}${actions}${flash ? `<p class="done-msg" role="status">${esc(flash)}</p>` : ''}</section>`;
 }
 
