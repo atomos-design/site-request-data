@@ -362,6 +362,9 @@ hr.sep{width:auto;margin:32px -40px 40px;height:1px;background:var(--line)}
 .subs::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)}
 .nav .subs button.sub{margin-left:0;padding-left:12px}
 .nav .subs button.sub::before{display:none}
+.tabs.over{cursor:grab;user-select:none}
+.tabs.dragging{cursor:grabbing;scroll-behavior:auto}
+.tabs.dragging .tab{pointer-events:none}
 </style>
 </head>
 <body>
@@ -515,6 +518,10 @@ function fitTabs() {
 }
 function edge(tb) { tb.classList.toggle('l', tb.scrollLeft > 4); tb.classList.toggle('r', tb.scrollLeft + tb.clientWidth < tb.scrollWidth - 4); }
 window.addEventListener('resize', () => { if (cur) fitTabs(); });
+let drag = null;
+document.addEventListener('pointerdown', e => { const tb = e.target.closest && e.target.closest('.tabs.over'); if (!tb || e.pointerType !== 'mouse' || e.button !== 0) return; drag = {tb, x: e.clientX, left: tb.scrollLeft, moved: false}; });
+document.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) { drag.moved = true; drag.tb.classList.add('dragging'); } if (drag.moved) { drag.tb.scrollLeft = drag.left - dx; e.preventDefault(); } });
+document.addEventListener('pointerup', () => { if (!drag) return; const d = drag; drag = null; d.tb.classList.remove('dragging'); if (d.moved) { const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, {capture: true, once: true}); setTimeout(() => document.removeEventListener('click', stop, true), 0); } });
 document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('tabs')) edge(e.target); }, true);
 const IC = {open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>',
   all: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'};
