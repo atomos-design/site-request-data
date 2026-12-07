@@ -303,8 +303,7 @@ function home() {
     const s = statusOf(r), first = (r.rounds || []).find(x => x.k === 'request'), lastR = (r.rounds || []).filter(x => x.k !== 'request').slice(-1)[0];
     const left = openItems(r).filter(o => !checks[o.key]).length;
     return `<tr data-req="${esc(r.id)}" tabindex="0"><td class="nw"><span class="pill ${STAT[s] || ''}">${esc(s)}</span></td><td class="t"><b>${esc(r.short)}</b><small>${esc(r.mall)}</small></td><td class="nw">${esc(r.site)}</td><td class="cnt">${esc(r.skin)}</td><td class="cnt">${esc(r.mskin || '')}</td><td class="fq"><span>${esc(first ? first.ask : '')}</span></td><td class="nw">${lastR ? esc(lastR.name) : ''}</td><td class="cnt">${left ? left + '개' : '없음'}</td><td class="nw">${esc(fmt(lastAt(r)))}</td></tr>`; }).join('')}</tbody></table></div>`
-    : '<p class="msg">' + (all.length ? '진행 중인 요청이 없어요.' : '아직 기록된 요청이 없어요.') + '</p>'}
-  <p class="foot">새 요청이나 추가 요청은 Claude에서 cafe24-skin-request 스킬로 할 수 있어요.</p>`;
+    : '<p class="msg">' + (all.length ? '진행 중인 요청이 없어요.' : '아직 기록된 요청이 없어요.') + '</p>'}`;
 }
 
 function nowBox(r) {
@@ -312,16 +311,14 @@ function nowBox(r) {
   const left = items.filter(o => !checks[o.key]);
   const nT = left.filter(o => o.kind === 't').length, nD = left.filter(o => o.kind === 'd').length;
   const latest = works(r).slice(-1)[0];
-  const actions = s === '확인 필요' ? `<div class="acts"><button class="btn pri" data-a="done" ${sending ? 'disabled' : ''}>문제없어요, 확인 완료</button></div>
-    <p class="note">고칠 게 있으면 Claude에서 cafe24-skin-request 스킬로 추가 요청해 주세요.</p>` : '';
+  const actions = s === '확인 필요' ? `<div class="acts"><button class="btn pri" data-a="done" ${sending ? 'disabled' : ''}>문제없어요, 확인 완료</button></div>` : '';
   const doneMsg = s === '확인 완료' ? '<p class="done-msg">확인 완료로 기록됐어요. 대표 디자인 적용 여부만 남았다면 위 목록에서 확인해 주세요.</p>' : '';
   const pgs = latest && (latest.pages || []).length ? latest.pages.map(x => [x[0], safeUrl(x[1])]) : latest && safeUrl(latest.preview) ? [['미리보기', safeUrl(latest.preview)]] : [];
   const open = s === '확인 필요' && pgs.length ? `<p class="open">열어 볼 페이지: ${pgs.map(x => x[1] ? `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>` : esc(x[0])).join(' · ')}</p>` : '';
   return `<section class="now" aria-labelledby="h-now"><div class="now-h"><h2 id="h-now">요청자 확인 사항</h2>
     <div class="nums"><span><em>${nT}</em>확인할 것</span><span><em>${nD}</em>정할 것</span></div></div>
     ${items.length ? `<ul>${items.map(o => { const on = !!checks[o.key]; return `<li class="${on ? 'on' : ''}"><button class="box" data-ck="${esc(o.key)}" aria-pressed="${on}" aria-label="끝냄 표시">${on ? ck : ''}</button><div><p>${esc(o.t)}</p><small>${o.kind === 'd' ? '정해 주세요 · ' : ''}${esc(o.h || '')}${o.path ? ' · 관리자 › ' + esc(o.path.join(' › ')) : ''}</small></div></li>`; }).join('')}</ul>` : '<p class="now-none">남은 일이 없어요.</p>'}
-    ${doneMsg}${open}${actions}${flash ? `<p class="done-msg" role="status">${esc(flash)}</p>` : ''}
-    <p class="note">체크 표시는 이 브라우저에만 저장돼요.</p></section>`;
+    ${doneMsg}${open}${actions}${flash ? `<p class="done-msg" role="status">${esc(flash)}</p>` : ''}</section>`;
 }
 
 const keysHtml = rd => (rd.keys || []).length ? `<h4 class="cmp-sub">바뀐 것</h4><ol class="keys">${rd.keys.map((k, i) => `<li><span class="n">${i + 1}</span><span>${esc(k[0])}<small>${esc(k[1] || '')}</small></span></li>`).join('')}</ol>` : '';
@@ -362,7 +359,7 @@ function roundBody(r, rd, i) {
     ${rd.shots && rd.shots.length ? baHtml(rd) : ''}
     ${(rd.ai || []).length ? `<h4 class="sub-h">AI가 판단해서 정한 것</h4><ul class="ls">${rd.ai.map(a => `<li>${esc(a[0])}${a[1] ? `<small>${esc(a[1])}</small>` : ''}</li>`).join('')}</ul>` : ''}
     ${(rd.settings || []).length ? `<h4 class="sub-h">관리자 설정에 따라 달라지는 것</h4><ul class="ls">${rd.settings.map(x => `<li>${esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')}</ul>` : ''}
-    ${(rd.files || []).length ? `<details class="more"><summary>퍼블리셔용 · 수정한 파일</summary><ul class="ls">${rd.files.map(x => `<li>${String(x[0]).startsWith('/') ? `<code>${esc(x[0])}</code>` : esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')}</ul></details>` : ''}`;
+    ${(rd.files || []).filter(x => x[0] !== 'Aside 세션').length ? `<details class="more"><summary>퍼블리셔용 · 수정한 파일</summary><ul class="ls">${rd.files.filter(x => x[0] !== 'Aside 세션').map(x => `<li>${String(x[0]).startsWith('/') ? `<code>${esc(x[0])}</code>` : esc(x[0])}<small>${esc(x[1])}</small></li>`).join('')}</ul></details>` : ''}`;
 }
 
 function view() {
@@ -384,8 +381,7 @@ function view() {
       const sub = isCur ? `${esc(fmt(rd.atMs || 0))} · 최신` : on ? esc(fmt(rd.atMs || 0)) : '';
       return `<button role="tab" class="tab${on ? ' on' : ''}${isCur ? ' cur' : ''}" aria-selected="${on}" data-tab="${esc(String(rd.i))}" title="${esc(tag[rd.k] || '')} · ${esc(fmt(rd.atMs || 0))}">${isCur ? '<span class="dot" aria-hidden="true"></span>' : ''}<span class="tx"><b>${esc(rd.name)}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`; }).join('')}</div>
     ${(() => { const last = curI || asc[asc.length - 1]; const isLast = sel && last && sel.i === last.i;
-      return sel ? `<div class="pane" role="tabpanel">${!isLast && last ? `<p class="go-now">요청자 확인 사항은 <button class="lnk" data-tab="${esc(String(last.i))}">${esc(last.name)}</button> 탭 맨 아래에 있어요.</p>` : ''}${sel.stop ? `<p class="stop"><b>작업이 멈췄어요</b>${esc(sel.stop)}</p>` : ''}${(() => { const body = roundBody(r, sel, sel.i); if (!isLast) return body; const at = body.indexOf('<details class="more">'); return at < 0 ? body + nowBox(r) : body.slice(0, at) + nowBox(r) + body.slice(at); })()}</div>` : ''; })()}</section>`; })()}
-  <p class="foot">새 요청이나 추가 요청은 Claude에서 cafe24-skin-request 스킬로 할 수 있어요.</p>`;
+      return sel ? `<div class="pane" role="tabpanel">${!isLast && last ? `<p class="go-now">요청자 확인 사항은 <button class="lnk" data-tab="${esc(String(last.i))}">${esc(last.name)}</button> 탭 맨 아래에 있어요.</p>` : ''}${sel.stop ? `<p class="stop"><b>작업이 멈췄어요</b>${esc(sel.stop)}</p>` : ''}${(() => { const body = roundBody(r, sel, sel.i); if (!isLast) return body; const at = body.indexOf('<details class="more">'); return at < 0 ? body + nowBox(r) : body.slice(0, at) + nowBox(r) + body.slice(at); })()}</div>` : ''; })()}</section>`; })()}`;
 }
 function render() { if (cur && REQ.some(r => r.id === cur)) view(); else home(); }
 
