@@ -347,6 +347,12 @@ hr.sep{width:auto;margin:32px -40px 40px;height:1px;background:var(--line)}
 .done-box{padding:18px 20px;border-radius:14px;background:var(--bwash);color:var(--bdeep)}
 .done-box b{font-size:16px;font-weight:600}
 .done-box p{margin:4px 0 0;font-size:14.5px;color:var(--ink2)}
+.nav > button:not(.sub){font-weight:600;color:var(--ink)}
+.nav > button[aria-current=true]:not(.sub){color:var(--blue)}
+.subs{position:relative;display:grid;gap:2px;margin-left:21px;padding-left:10px}
+.subs::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)}
+.nav .subs button.sub{margin-left:0;padding-left:12px}
+.nav .subs button.sub::before{display:none}
 </style>
 </head>
 <body>
@@ -496,8 +502,8 @@ const IC = {open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function chrome(r, going, all) {
   const nav = document.getElementById('nav'), crumb = document.getElementById('crumb');
   nav.innerHTML = `<button data-flt="all" aria-current="${!r && flt === 'all'}">${IC.all}<span>전체</span><em>${all}</em></button>
-    <button class="sub" data-flt="open" aria-current="${!r && flt === 'open'}"><span>진행 중</span><em>${going}</em></button>
-    <button class="sub" data-flt="done" aria-current="${!r && flt === 'done'}"><span>완료</span><em>${all - going}</em></button>`;
+    <div class="subs"><button class="sub" data-flt="open" aria-current="${!r && flt === 'open'}"><span>진행 중</span><em>${going}</em></button>
+    <button class="sub" data-flt="done" aria-current="${!r && flt === 'done'}"><span>완료</span><em>${all - going}</em></button></div>`;
   crumb.innerHTML = r ? `<button data-home>사이트 수정 요청</button><i>›</i><b>${esc(r.short || r.title)}</b>` : `<span>사이트 수정 요청</span><i>›</i>${flt === 'all' ? '<b>전체</b>' : `<span>전체</span><i>›</i><b>${flt === 'done' ? '완료' : '진행 중'}</b>`}`;
 }
 function render() { if (cur && REQ.some(r => r.id === cur)) view(); else home(); }
@@ -518,14 +524,14 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button, tr[data-req]'); if (!t) return;
   if (t.hasAttribute('data-home')) { cur = null; try { history.replaceState(null, '', location.pathname); } catch (x) {} render(); window.scrollTo(0, 0); return; }
   if (t.dataset.flt) { flt = t.dataset.flt; cur = null; try { history.replaceState(null, '', location.pathname); } catch (x) {} home(); window.scrollTo(0, 0); return; }
-  if (t.dataset.req) { cur = t.dataset.req; flash = ''; try { history.replaceState(null, '', '#' + cur); } catch (x) {} render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.req) { delete open[t.dataset.req]; cur = t.dataset.req; flash = ''; try { history.replaceState(null, '', '#' + cur); } catch (x) {} render(); window.scrollTo(0, 0); return; }
   if (t.dataset.tab) { open[cur] = t.dataset.tab; try { history.replaceState(null, '', '#' + cur + '/' + t.dataset.tab); } catch (x) {} view(); return; }
   if (t.dataset.vw) { vw[t.dataset.vw] = t.dataset.v; view(); return; }
   if (t.dataset.ck) { const k = t.dataset.ck; if (checks[k]) delete checks[k]; else checks[k] = 1; saveChecks(); view(); return; }
   if (t.dataset.a === 'done') sendDone();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('tr[data-req]')) e.target.click(); });
-function readHash() { const [id, tab] = decodeURIComponent(location.hash.slice(1)).split('/'); if (id && tab != null && tab !== '') open[id] = tab; return id || ''; }
+function readHash() { const [id, tab] = decodeURIComponent(location.hash.slice(1)).split('/'); if (id) { if (tab != null && tab !== '') open[id] = tab; else delete open[id]; } return id || ''; }
 window.addEventListener('hashchange', () => { const h = readHash(); cur = REQ.some(r => r.id === h) ? h : null; render(); });
 
 async function start() {
