@@ -340,6 +340,13 @@ hr.sep{width:auto;margin:32px -40px 40px;height:1px;background:var(--line)}
 .cmp .ba{margin-top:6px;border-top:1px solid #e5e8eb}
 .cmp .ba div{border-bottom-color:#e5e8eb}
 .pane .more .ls{max-width:none}
+.tabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));overflow:visible}
+.tab{padding:7px 12px;text-align:center}
+.tab .tx{flex-wrap:wrap;justify-content:center;gap:0 6px}
+.tab b{white-space:normal}
+.done-box{padding:18px 20px;border-radius:14px;background:var(--bwash);color:var(--bdeep)}
+.done-box b{font-size:16px;font-weight:600}
+.done-box p{margin:4px 0 0;font-size:14.5px;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -410,7 +417,7 @@ function nowBox(r) {
   const latest = works(r).slice(-1)[0];
   const actions = s === '확인 필요' ? `<div class="acts"><button class="btn pri" data-a="done" ${sending ? 'disabled' : ''}>문제없어요, 확인 완료</button></div>` : '';
   const notLive = r.live && String(r.live) !== String(r.skin);
-  const doneMsg = s === '확인 완료' ? `<p class="done-msg">확인 완료로 기록됐어요.${notLive ? ` 실제 쇼핑몰에 반영하려면 관리자 › 디자인 › 디자인 보관함에서 ${esc(r.skin)}번 스킨을 대표 디자인으로 적용해 주세요.` : ''}</p>` : '';
+  const doneMsg = '';
   const pgs = latest && (latest.pages || []).length ? latest.pages.map(x => [x[0], safeUrl(x[1])]) : latest && safeUrl(latest.preview) ? [['미리보기', safeUrl(latest.preview)]] : [];
   const open = s === '확인 필요' && pgs.length ? `<p class="open">확인에 참고할 페이지: ${pgs.map(x => x[1] ? `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>` : esc(x[0])).join(' · ')}</p>` : '';
   return `<section class="now" aria-labelledby="h-now"><div class="now-h"><h2 id="h-now">요청자 확인 사항</h2>
@@ -445,7 +452,8 @@ function workHead(rd) {
 function roundBody(r, rd, i) {
   const key = r.id + ':' + i;
   if (rd.k === 'request') return `<p class="ask"><small>최초 요청</small>${esc(rd.ask)}</p>${askShots(rd)}${rd.note ? `<h4 class="sub-h">참고 내용</h4><p style="margin:0;font-size:15.5px;line-height:1.7;color:var(--ink2);white-space:pre-line">${esc(rd.note)}</p>` : ''}`;
-  if (rd.k === 'action') return `<p class="ask"><small>요청자</small>확인 완료로 표시했어요</p>`;
+  if (rd.k === 'action') { const nl = r.live && String(r.live) !== String(r.skin);
+    return `<div class="done-box"><b>${esc(fmt(rd.atMs || 0))} 요청자가 확인 완료했어요</b><p>작업 결과에 더 고칠 게 없다고 확인한 기록이에요.</p></div>${nl ? `<h4 class="sub-h">실제 쇼핑몰에 반영하기</h4><ul class="ls"><li>${esc(r.skin)}번 스킨은 작업용 복사본이라, 아직 손님에게는 지금 쇼핑몰(대표 스킨 ${esc(r.live)}번) 화면이 보여요.<small>관리자 › 디자인 › 디자인 보관함에서 ${esc(r.skin)}번 스킨을 대표 디자인으로 적용하면 실제 쇼핑몰에 반영돼요.</small></li></ul>` : ''}`; }
   if (rd.k === 'plan') return `${rd.ask ? `<p class="ask"><small>요청 내용</small>${esc(rd.ask)}</p>` : ''}${askShots(rd)}
     <h4 class="sub-h">AI가 이해한 요청</h4><p style="margin:0;font-size:15.5px">${esc(rd.understood)}</p>
     <h4 class="sub-h">바꾸기로 한 것</h4><ul class="ls">${(rd.plan || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul>
@@ -476,7 +484,7 @@ function view() {
     const tag = {request: '요청', plan: '기획', work: '작업 결과', action: '요청자'};
     return `<section class="hist" aria-labelledby="h-hist"><h2 id="h-hist">작업 기록</h2>
     <div class="tabs" role="tablist">${asc.map(rd => { const on = sel && rd.i === sel.i; const isCur = curI && rd.i === curI.i;
-      const sub = isCur ? `${esc(fmt(rd.atMs || 0))} · 최신` : on ? esc(fmt(rd.atMs || 0)) : '';
+      const sub = isCur ? `${esc(fmt(rd.atMs || 0).split(" ")[0])} · 최신` : on ? esc(fmt(rd.atMs || 0)) : '';
       return `<button role="tab" class="tab${on ? ' on' : ''}${isCur ? ' cur' : ''}" aria-selected="${on}" data-tab="${esc(String(rd.i))}" title="${esc(tag[rd.k] || '')} · ${esc(fmt(rd.atMs || 0))}">${isCur ? '<span class="dot" aria-hidden="true"></span>' : ''}<span class="tx"><b>${esc(rd.name)}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`; }).join('')}</div>
     ${(() => { const last = curI || asc[asc.length - 1]; const isLast = sel && last && sel.i === last.i;
       return sel ? `<div class="pane" role="tabpanel">${sel.stop ? `<p class="stop"><b>작업이 멈췄어요</b>${esc(sel.stop)}</p>` : ''}${(() => { const body = roundBody(r, sel, sel.i); if (!isLast) return body; const at = body.indexOf('<details class="more">'); return at < 0 ? body + nowBox(r) : body.slice(0, at) + nowBox(r) + body.slice(at); })()}</div>` : ''; })()}</section>`; })()}</div>`;
