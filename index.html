@@ -254,11 +254,65 @@ a.pg:hover{background:var(--bhover)}
 .cmp .cmp-sub:first-of-type{margin-top:26px}
 .cmp .frame{background:#fff}
 .cmp + .sub-h,.cmp ~ .sub-h:first-of-type{margin-top:44px}
+/* 레이아웃: 왼쪽 사이드바 + 위쪽 경로 줄 + 회색 본문 */
+body{background:#f4f5f7}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.sb{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:0 16px 20px;background:#fff;border-right:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;height:72px;margin:0 -16px 0;padding:0 24px;border-bottom:1px solid var(--line);font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.mark{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:var(--blue);color:#fff;font-size:15px;font-weight:700}
+.proj{margin:24px 4px 0;padding:14px 16px;border-radius:14px;background:var(--mist)}
+.proj b{display:block;font-size:15px;font-weight:600}
+.proj span{font-size:13px;color:var(--ink3)}
+.sb-l{margin:28px 12px 8px;font-size:13px;color:var(--ink3)}
+.nav{display:grid;gap:4px}
+.nav button{display:flex;align-items:center;gap:10px;height:48px;padding:0 12px;border:0;border-radius:12px;background:none;font-size:16px;color:var(--ink2);text-align:left}
+.nav button:hover{background:var(--mist)}
+.nav button[aria-current=true]{background:var(--bwash);color:var(--blue);font-weight:600}
+.nav svg{flex:none;width:20px;height:20px}
+.nav em{margin-left:auto;min-width:26px;padding:1px 7px;border-radius:7px;background:var(--mist);font-style:normal;font-size:13px;font-weight:500;color:var(--ink3);text-align:center}
+.nav button[aria-current=true] em{background:#fff;color:var(--blue)}
+.sb-f{margin:auto 0 0;padding:16px 8px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+.mw{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;height:72px;padding:0 48px;background:#fff;border-bottom:1px solid var(--line)}
+.crumb{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink3);min-width:0}
+.crumb button{border:0;background:none;padding:0;color:var(--ink3)}
+.crumb button:hover{color:var(--ink)}
+.crumb b{font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb i{font-style:normal;color:#c5cad0}
+.home,.main{width:100%;max-width:1320px;margin:0 auto;padding:40px 48px 80px}
+.home-h{margin-bottom:20px}
+.card{background:#fff;border-radius:20px;padding:8px 24px}
+.card .tw{border-top:0}
+.card .tbl tbody tr:last-child td{border-bottom:0}
+.dcard{background:#fff;border-radius:24px;padding:36px 40px 44px}
+hr.sep{width:auto;margin:32px -40px 40px;height:1px;background:var(--line)}
+.back{display:none}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}
+ .sb{position:static;height:auto;padding:0 16px 12px;border-right:0;border-bottom:1px solid var(--line)}
+ .logo{height:60px}.proj,.sb-l,.sb-f{display:none}
+ .nav{display:flex;margin-top:12px}.nav button{height:40px}
+ .top{height:52px;padding:0 16px}
+ .home,.main{padding:24px 16px 60px}
+ .dcard{padding:24px 18px 32px;border-radius:18px}hr.sep{margin:24px -18px 28px}
+ .card{padding:4px 12px}
+}
 </style>
 </head>
 <body>
-<header class="top"><b>ATOMOS</b><span>쇼핑몰 수정 현황</span><span class="r" id="upd"></span></header>
-<main class="main" id="main"><p class="msg">요청을 불러오고 있어요…</p></main>
+<div class="app">
+<aside class="sb" aria-label="메뉴">
+  <a class="logo" href="#" data-home-link><span class="mark" aria-hidden="true">A</span>ATOMOS</a>
+  <div class="proj"><b>쇼핑몰 수정 현황</b><span>카페24 스킨 수정 요청</span></div>
+  <p class="sb-l">스킨 수정 요청</p>
+  <nav class="nav" id="nav"></nav>
+  <p class="sb-f">ATOMOS · 퍼블리싱</p>
+</aside>
+<div class="mw">
+  <header class="top"><nav class="crumb" id="crumb" aria-label="현재 위치"></nav></header>
+  <main class="main" id="main"><p class="msg">요청을 불러오고 있어요…</p></main>
+</div>
+</div>
 <script>
 {
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -298,12 +352,12 @@ function home() {
   const rows = flt === 'all' ? all : going;
   const at = all.map(lastAt); document.getElementById('upd').textContent = at.length ? '최근 기록 ' + fmt(Math.max(...at)) : '';
   main.innerHTML = `<div class="home-h"><h1>스킨 수정 요청</h1><p>요청을 누르면 회차별 결과를 볼 수 있어요.</p></div>
-  <div class="flt"><button data-flt="open" aria-pressed="${flt === 'open'}">진행 중 ${going.length}</button><button data-flt="all" aria-pressed="${flt === 'all'}">전체 ${all.length}</button></div>
-  ${rows.length ? `<div class="tw"><table class="tbl"><thead><tr><th>상태</th><th>요청</th><th>사이트 주소</th><th>작업 스킨</th><th>모바일 작업 스킨</th><th>처음 요청 내용</th><th>최근 회차</th><th>남은 일</th><th>마지막 기록</th></tr></thead><tbody>${rows.map(r => {
+  ${rows.length ? `<div class="card"><div class="tw"><table class="tbl"><thead><tr><th>상태</th><th>요청</th><th>사이트 주소</th><th>작업 스킨</th><th>모바일 작업 스킨</th><th>처음 요청 내용</th><th>최근 회차</th><th>남은 일</th><th>마지막 기록</th></tr></thead><tbody>${rows.map(r => {
     const s = statusOf(r), first = (r.rounds || []).find(x => x.k === 'request'), lastR = (r.rounds || []).filter(x => x.k !== 'request').slice(-1)[0];
     const left = openItems(r).filter(o => !checks[o.key]).length;
-    return `<tr data-req="${esc(r.id)}" tabindex="0"><td class="nw"><span class="pill ${STAT[s] || ''}">${esc(s)}</span></td><td class="t"><b>${esc(r.short)}</b><small>${esc(r.mall)}</small></td><td class="nw">${esc(r.site)}</td><td class="cnt">${esc(r.skin)}</td><td class="cnt">${esc(r.mskin || '')}</td><td class="fq"><span>${esc(first ? first.ask : '')}</span></td><td class="nw">${lastR ? esc(lastR.name) : ''}</td><td class="cnt">${left ? left + '개' : '없음'}</td><td class="nw">${esc(fmt(lastAt(r)))}</td></tr>`; }).join('')}</tbody></table></div>`
-    : '<p class="msg">' + (all.length ? '진행 중인 요청이 없어요.' : '아직 기록된 요청이 없어요.') + '</p>'}`;
+    return `<tr data-req="${esc(r.id)}" tabindex="0"><td class="nw"><span class="pill ${STAT[s] || ''}">${esc(s)}</span></td><td class="t"><b>${esc(r.short)}</b><small>${esc(r.mall)}</small></td><td class="nw">${esc(r.site)}</td><td class="cnt">${esc(r.skin)}</td><td class="cnt">${esc(r.mskin || '')}</td><td class="fq"><span>${esc(first ? first.ask : '')}</span></td><td class="nw">${lastR ? esc(lastR.name) : ''}</td><td class="cnt">${left ? left + '개' : '없음'}</td><td class="nw">${esc(fmt(lastAt(r)))}</td></tr>`; }).join('')}</tbody></table></div></div>`
+    : '<div class="card"><p class="msg">' + (all.length ? '진행 중인 요청이 없어요.' : '아직 기록된 요청이 없어요.') + '</p></div>'}`;
+  chrome(null, going.length, all.length);
 }
 
 function nowBox(r) {
@@ -369,7 +423,7 @@ function view() {
   const rounds = (r.rounds || []).map((rd, i) => ({...rd, i}));
   const tl = rounds.concat(acts).sort((p, q) => (q.atMs || 0) - (p.atMs || 0));
   const curI = rounds.filter(x => x.k !== 'request').slice(-1)[0];
-  main.innerHTML = `<button class="back" data-home>← 요청 목록</button><div class="meta"><span class="pill ${STAT[s] || ''}">${esc(s)}</span></div>
+  main.innerHTML = `<div class="dcard"><div class="meta"><span class="pill ${STAT[s] || ''}">${esc(s)}</span></div>
   <h1>${esc(r.title)}</h1>
   <dl class="facts"><div><dt>쇼핑몰</dt><dd>${esc(r.mall)} <span>${esc(String(r.site || '').replace('.cafe24.com', ''))}</span></dd></div><div><dt>작업한 스킨</dt><dd>${esc(r.skin)}번${r.mskin ? ' · 모바일 ' + esc(r.mskin) + '번' : ''}${r.live && String(r.live) !== String(r.skin) ? ' <span>(복사본)</span>' : r.live ? ' <span>(대표 스킨)</span>' : ''}</dd></div></dl>
   <hr class="sep">
@@ -381,7 +435,16 @@ function view() {
       const sub = isCur ? `${esc(fmt(rd.atMs || 0))} · 최신` : on ? esc(fmt(rd.atMs || 0)) : '';
       return `<button role="tab" class="tab${on ? ' on' : ''}${isCur ? ' cur' : ''}" aria-selected="${on}" data-tab="${esc(String(rd.i))}" title="${esc(tag[rd.k] || '')} · ${esc(fmt(rd.atMs || 0))}">${isCur ? '<span class="dot" aria-hidden="true"></span>' : ''}<span class="tx"><b>${esc(rd.name)}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`; }).join('')}</div>
     ${(() => { const last = curI || asc[asc.length - 1]; const isLast = sel && last && sel.i === last.i;
-      return sel ? `<div class="pane" role="tabpanel">${!isLast && last ? `<p class="go-now">요청자 확인 사항은 <button class="lnk" data-tab="${esc(String(last.i))}">${esc(last.name)}</button> 탭 맨 아래에 있어요.</p>` : ''}${sel.stop ? `<p class="stop"><b>작업이 멈췄어요</b>${esc(sel.stop)}</p>` : ''}${(() => { const body = roundBody(r, sel, sel.i); if (!isLast) return body; const at = body.indexOf('<details class="more">'); return at < 0 ? body + nowBox(r) : body.slice(0, at) + nowBox(r) + body.slice(at); })()}</div>` : ''; })()}</section>`; })()}`;
+      return sel ? `<div class="pane" role="tabpanel">${!isLast && last ? `<p class="go-now">요청자 확인 사항은 <button class="lnk" data-tab="${esc(String(last.i))}">${esc(last.name)}</button> 탭 맨 아래에 있어요.</p>` : ''}${sel.stop ? `<p class="stop"><b>작업이 멈췄어요</b>${esc(sel.stop)}</p>` : ''}${(() => { const body = roundBody(r, sel, sel.i); if (!isLast) return body; const at = body.indexOf('<details class="more">'); return at < 0 ? body + nowBox(r) : body.slice(0, at) + nowBox(r) + body.slice(at); })()}</div>` : ''; })()}</section>`; })()}</div>`;
+  const all = REQ.length, going = REQ.filter(x => !DONE.includes(statusOf(x))).length;
+  chrome(r, going, all);
+}
+const IC = {open: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>',
+  all: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'};
+function chrome(r, going, all) {
+  const nav = document.getElementById('nav'), crumb = document.getElementById('crumb');
+  nav.innerHTML = [['open', '진행 중', going], ['all', '전체', all]].map(x => `<button data-flt="${x[0]}" aria-current="${!r && flt === x[0]}">${IC[x[0]]}<span>${x[1]}</span><em>${x[2]}</em></button>`).join('');
+  crumb.innerHTML = r ? `<button data-home>스킨 수정 요청</button><i>›</i><b>${esc(r.short || r.title)}</b>` : `<span>스킨 수정 요청</span><i>›</i><b>${flt === 'all' ? '전체' : '진행 중'}</b>`;
 }
 function render() { if (cur && REQ.some(r => r.id === cur)) view(); else home(); }
 
@@ -397,9 +460,10 @@ async function sendDone() {
 }
 
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-home-link]')) { e.preventDefault(); flt = 'open'; cur = null; try { history.replaceState(null, '', location.pathname); } catch (x) {} render(); window.scrollTo(0, 0); return; }
   const t = e.target.closest('button, tr[data-req]'); if (!t) return;
   if (t.hasAttribute('data-home')) { cur = null; try { history.replaceState(null, '', location.pathname); } catch (x) {} render(); window.scrollTo(0, 0); return; }
-  if (t.dataset.flt) { flt = t.dataset.flt; home(); return; }
+  if (t.dataset.flt) { flt = t.dataset.flt; cur = null; try { history.replaceState(null, '', location.pathname); } catch (x) {} home(); window.scrollTo(0, 0); return; }
   if (t.dataset.req) { cur = t.dataset.req; flash = ''; try { history.replaceState(null, '', '#' + cur); } catch (x) {} render(); window.scrollTo(0, 0); return; }
   if (t.dataset.tab) { open[cur] = t.dataset.tab; view(); return; }
   if (t.dataset.vw) { vw[t.dataset.vw] = t.dataset.v; view(); return; }
