@@ -471,7 +471,7 @@ function workHead(rd) {
 }
 function roundBody(r, rd, i) {
   const key = r.id + ':' + i;
-  if (rd.k === 'request') return `<p class="ask"><small>최초 요청</small>${esc(rd.ask)}</p>${askShots(rd)}${rd.note ? `<h4 class="sub-h">참고 내용</h4><p style="margin:0;font-size:15.5px;line-height:1.7;color:var(--ink2);white-space:pre-line">${esc(rd.note)}</p>` : ''}`;
+  if (rd.k === 'request') return `<p class="ask"><small>최초 요청</small>${esc(rd.ask)}</p>${askShots(rd)}`;
   if (rd.k === 'action') { const nl = r.live && String(r.live) !== String(r.skin);
     return `<div class="done-box"><b>${esc(fmt(rd.atMs || 0))} 요청자가 확인 완료했어요</b></div>${nl ? `<h4 class="sub-h">실제 쇼핑몰에 반영하기</h4><p style="margin:0;font-size:15.5px;line-height:1.7">관리자 › 디자인 › 디자인 보관함에서 ${esc(r.skin)}번 스킨을 대표 디자인으로 적용하면 실제 쇼핑몰에 반영돼요.</p>` : ''}`; }
   if (rd.k === 'plan') return `${rd.ask ? `<p class="ask"><small>요청 내용</small>${esc(rd.ask)}</p>` : ''}${askShots(rd)}
