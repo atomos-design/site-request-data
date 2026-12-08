@@ -2289,20 +2289,8 @@
       "pins": [
        52,
        37
-      ]
-     },
-     {
-      "view": "p",
-      "before": "shots/atms4816-180-261208-2-2-p-before.webp",
-      "after": "shots/atms4816-180-261208-2-2-p-after.webp",
-      "beforeLabel": "지금 쇼핑몰",
-      "beforeSub": "대표 스킨 179번",
-      "afterLabel": "바뀐 화면",
-      "afterSub": "스킨 180번",
-      "pins": [
-       57,
-       45
-      ]
+      ],
+      "same": true
      }
     ],
     "keys": [
