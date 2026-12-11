@@ -1225,14 +1225,14 @@
   {
     "id": "likedcompany-112-261211",
     "short": "벨리움 메인 리뉴얼",
-    "title": "메인을 벨리움 시안대로 리뉴얼하고 공통 헤더·하단·움직임 적용",
+    "title": "메인을 벨리움 시안대로 리뉴얼하고 진열 제목·개당 가격을 기존 방식으로 맞춤",
     "mall": "메이빌리지",
     "requester": "김땡땡",
     "site": "likedcompany.cafe24.com",
     "skin": "112",
     "live": "35",
-    "status": "작업 중",
-    "updatedAt": 1796968159746,
+    "status": "확인 필요",
+    "updatedAt": 1796969806720,
     "closed": [],
     "rounds": [
       {
@@ -1730,6 +1730,186 @@
         "ask": "Best Products -> 메인진열 타이틀 같은 건 왜 카페24 변수로 넣지않아?\n그리고 1개당 얼마 이건 왜 기존 처럼 동작안하고 달라졌지?",
         "note": "대상: 메인 Best Products·전체 상품 영역.\n1) 두 영역 제목이 'Best Products'·'전체 상품' 글자로 고정돼 있음. 기존 메인 진열처럼 관리자 메인 진열 이름이 나오게 바꾸기.\n2) 상품 카드 '1개당' 가격이 계산되지 않고 상품 개수 값(예: '1개당 10')이 그대로 나옴. 대표 스킨처럼 '1개당 990원'으로 계산되게 고치기. 캡처 첨부 없음.",
         "askShots": []
+      },
+      {
+        "k": "work",
+        "name": "추가 요청 1차",
+        "atMs": 1796969806720,
+        "askShots": [],
+        "ask": "Best Products -> 메인진열 타이틀 같은 건 왜 카페24 변수로 넣지않아?\n그리고 1개당 얼마 이건 왜 기존 처럼 동작안하고 달라졌지?",
+        "result": "확인 필요",
+        "direct": false,
+        "pages": [
+          [
+            "메인 — BEST SELLER·⏰Time Deal 영역",
+            "https://likedcompany.cafe24.com/skin-skin112/"
+          ],
+          [
+            "상품 목록 분류1 (같은 상품 개당 가격 비교)",
+            "https://likedcompany.cafe24.com/skin-skin112/product/list.html?cate_no=69"
+          ]
+        ],
+        "preview": "https://likedcompany.cafe24.com/skin-skin112/",
+        "shots": [
+          {
+            "view": "p",
+            "before": "shots/likedcompany-112-261211-4-p-before.webp",
+            "after": "shots/likedcompany-112-261211-4-p-after.webp",
+            "beforeLabel": "이전 회차",
+            "beforeSub": "1차 작업",
+            "afterLabel": "바뀐 화면",
+            "afterSub": "스킨 112번",
+            "pins": [
+              3,
+              89,
+              67
+            ]
+          },
+          {
+            "view": "m",
+            "before": "shots/likedcompany-112-261211-4-m-before.webp",
+            "after": "shots/likedcompany-112-261211-4-m-after.webp",
+            "beforeLabel": "이전 회차",
+            "beforeSub": "1차 작업",
+            "afterLabel": "바뀐 화면",
+            "afterSub": "스킨 112번",
+            "pins": [
+              1,
+              55,
+              47
+            ]
+          }
+        ],
+        "keys": [
+          [
+            "메인 진열 제목이 관리자 메인 진열 이름으로 나와요",
+            "'Best Products'·'전체 상품'으로 고정돼 있던 제목을 기존 메인 진열처럼 카페24 변수로 바꿨어요.\n지금은 관리자 메인 진열 이름인 'BEST SELLER'·'⏰Time Deal'이 나와요.\n글꼴·크기·위치는 그대로이고, 아래 설명 문구는 기존 진열처럼 고정 문구예요."
+          ],
+          [
+            "'1개당' 가격이 기존처럼 계산돼요",
+            "새 영역 카드가 기존 개당 가격 계산 대상에서 빠져 있어서 상품 개수 값(예: '1개당 10')이 그대로 나왔어요.\n이제 대표 스킨과 같이 판매가 ÷ 상품 개수로 나와요. 비회원 기준 셀렉트박스 9,900원은 '1개당 990원', 타임딜 진행중 6,400원은 '1개당 1,280원'이에요.\n상품 개수가 숫자가 아닌 상품('텍스트네?')은 대표 스킨처럼 '1개당' 줄이 안 보여요."
+          ],
+          [
+            "좁은 화면에서 남은 시간 띠가 잘리지 않아요",
+            "1차 작업에서 320px 화면일 때 띠 끝 글자('음')가 잘렸어요.\n이제 자리가 모자랄 때만 글자가 화면 폭에 맞춰 조금 작아져서 한 줄로 들어가요. 375px 이상 진행 중 띠와 PC는 그대로예요."
+          ]
+        ],
+        "ba": [
+          [
+            "Best Products 제목",
+            "Best Products (고정)",
+            "BEST SELLER (메인 진열 이름)"
+          ],
+          [
+            "전체 상품 제목",
+            "전체 상품 (고정)",
+            "⏰Time Deal (메인 진열 이름)"
+          ],
+          [
+            "셀렉트박스 상품 1개당 (비회원)",
+            "1개당 10",
+            "1개당 990원"
+          ],
+          [
+            "타임딜 진행중 상품 1개당",
+            "1개당 5",
+            "1개당 1,280원"
+          ],
+          [
+            "320px 진행 중 띠 글자",
+            "12px (끝 글자 잘림)",
+            "약 9.8px (한 줄)"
+          ]
+        ],
+        "keep": "설명 문구('매일의 건강한 아름다움을 위한 벨리움의 제안'), 카드 모양, 슬라이드, 다른 영역은 그대로예요.",
+        "todo": [
+          [
+            "메인 진열 제목",
+            "메인 BEST SELLER·⏰Time Deal 제목이 관리자 메인 진열 이름과 같은지 확인해 주세요."
+          ],
+          [
+            "Best Products 개당 가격",
+            "화살표로 4개 넘기면서 '1개당' 금액이 대표 스킨 메인과 같은지 확인해 주세요."
+          ],
+          [
+            "비회원 개당 가격",
+            "로그아웃(비회원) 상태에서도 개당 가격이 대표 스킨과 같은지 확인해 주세요."
+          ],
+          [
+            "타이틀 이미지 사용",
+            "메인분류 관리에서 타이틀 디자인을 '이미지 사용'으로 바꾸면 제목 자리에 이미지가 기존 진열처럼 나오는지 확인해 주세요. 지금은 텍스트 사용이라 보지 못했어요."
+          ],
+          [
+            "좁은 화면 남은 시간 띠",
+            "320·360px 휴대폰에서 진행 중·시작 전 띠가 한 줄로 들어가는지, 글자가 너무 작지 않은지 확인해 주세요."
+          ]
+        ],
+        "dec": [
+          [
+            "메인 진열 이름 바꾸기",
+            "제목을 'Best Products'·'전체 상품'으로 보이게 하려면 메인 진열 이름(분류명)을 바꿔 주세요.\n대표 스킨 35번의 같은 진열 제목도 함께 바뀌어요.",
+            [
+              "상품",
+              "상품 진열",
+              "메인 진열",
+              "메인분류 관리"
+            ]
+          ],
+          [
+            "라디오버튼 상품(258) '상품 개수' 값",
+            "값이 10000이라 '1개당 0원'으로 나와요. 대표 스킨과 상품 목록에서도 똑같이 나와요. 값이 맞는지 확인해 주세요.",
+            [
+              "상품",
+              "상품 관리"
+            ]
+          ]
+        ],
+        "ai": [
+          [
+            "개당 가격은 기존 계산이 찾는 대상을 넓혀서 고침",
+            "새 영역에 기존 구조 클래스(.list_content)를 붙이는 방법은 시험해 보니 Best Products에서 다음 상품이 옆으로 드러나고, 전체 상품 양옆 화살표가 잘렸어요(기존 규칙 `.list_content .listmain_swiper { overflow: visible }`, `.list_content { overflow: hidden }`).\n그래서 기존 계산 코드는 그대로 두고, 계산 대상에 새 두 영역 카드만 더했어요. 다른 페이지에는 영향이 없어요."
+          ],
+          [
+            "베스트 순위 숫자는 넣지 않음",
+            "대표 스킨 BEST 카드의 순위 숫자는 기존 베스트 영역에서만 붙는 기능이고 시안에도 없어서 새 Best Products에는 넣지 않았어요."
+          ],
+          [
+            "좁은 화면 띠 글자 크기를 화면 폭에 맞춰 줄임",
+            "글자 크기는 글 길이가 아니라 화면 폭으로 정해져서, 좁은 화면에서는 2자리 일수 띠도 같은 크기로 작아져요.\n시작 전 띠는 3자리 일수까지 들어가도록 약 400px 미만에서 조금 작아지고, 320px에서는 약 8.8px예요. 너무 작다면 두 줄로 나누거나 문구를 줄이는 쪽으로 추가 요청해 주세요."
+          ]
+        ],
+        "settings": [
+          [
+            "상품 > 상품 진열 > 메인 진열 > 메인분류 관리",
+            "BEST SELLER(product_listmain_1)·⏰Time Deal(product_listmain_3) 분류명이 메인 제목으로 나옴 · 타이틀 디자인: 텍스트 사용"
+          ],
+          [
+            "상품 수정 화면 — 추가항목 '상품 개수'",
+            "'1개당' 가격 계산에 쓰임 · 상품마다 다름(10, 5, 10000, '텍스트네?' 등)"
+          ]
+        ],
+        "files": [
+          [
+            "/components/main/velium_best.html",
+            "h2.vl-title 고정 문구 'Best Products'를 {$category_title_text}로(product_listmain_1 모듈 안)"
+          ],
+          [
+            "/components/main/velium_all.html",
+            "h2.vl-all__title 고정 문구 '전체 상품'을 {$category_title_text}로(product_listmain_3 모듈 안), p.vl-all__desc는 고정 유지"
+          ],
+          [
+            "/components/js/product_info.js",
+            "window.atmsProductDisplay.unitPrice() 대상 선택자를 '.list_content .items:not(.one_done)'에서 '.list_content .items:not(.one_done), .vl-best__stage .items:not(.one_done), .vl-all__body .items:not(.one_done)'로 넓힘"
+          ],
+          [
+            "/components/css/velium-main.css",
+            "'4. 전체 상품' 남은 시간 띠: .promotion:not([hidden])에 --vl-band-fit(진행 중), .promotion.is-before에 --vl-band-fit(시작 전) 추가, .promotion .timer font-size: min(12px, var(--vl-band-fit, 12px)). 769px 이상 13px 그대로"
+          ],
+          [
+            "Aside 세션",
+            "GegCDYwUMrWE1iqI"
+          ]
+        ]
       }
     ]
   }
