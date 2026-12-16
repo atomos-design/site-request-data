@@ -2493,14 +2493,14 @@
   {
     "id": "srhanbang1-1-261216",
     "short": "헤더 디자인 반영",
-    "title": "상단 헤더(띠배너·로고 줄)를 피그마 시안대로 변경",
+    "title": "상단 띠배너를 진한 초록·흰 글씨로 바꾸고 로고를 시안 크기로 변경",
     "mall": "새롬한방제약",
     "requester": "김땡땡",
     "site": "srhanbang1.cafe24.com",
     "skin": "1",
     "live": "base",
-    "status": "작업 중",
-    "updatedAt": 1797389752045,
+    "status": "확인 필요",
+    "updatedAt": 1797390857515,
     "closed": [],
     "rounds": [
       {
@@ -2539,6 +2539,157 @@
           ]
         ],
         "differ": "닫기(X) 버튼은 시안에 없지만 기능이라 남김. 아이콘 색은 시안과 거의 같아 그대로 둠. 아래 메뉴 줄(밑줄)은 이번 범위 아님."
+      },
+      {
+        "k": "work",
+        "name": "1차 작업",
+        "atMs": 1797390857515,
+        "askShots": [],
+        "result": "확인 필요",
+        "preview": "https://srhanbang1.cafe24.com/skin-skin1/",
+        "pages": [
+          [
+            "메인 (로그아웃 상태에서 띠배너 확인)",
+            "https://srhanbang1.cafe24.com/skin-skin1/"
+          ],
+          [
+            "상품 상세 (샘플상품 1, 스크롤 시 상단 고정)",
+            "https://srhanbang1.cafe24.com/skin-skin1/product/detail.html?product_no=11&cate_no=1&display_group=2"
+          ],
+          [
+            "상품 목록 (BEST 분류)",
+            "https://srhanbang1.cafe24.com/skin-skin1/product/list.html?cate_no=24"
+          ]
+        ],
+        "shots": [
+          {
+            "view": "m",
+            "before": "shots/srhanbang1-1-261216-2-m-before.webp",
+            "after": "shots/srhanbang1-1-261216-2-m-after.webp",
+            "beforeLabel": "1번 스킨 수정 전",
+            "beforeSub": "스킨 1번 작업 전",
+            "afterLabel": "바뀐 화면",
+            "afterSub": "스킨 1번",
+            "pins": [
+              10,
+              10,
+              34
+            ],
+            "same": true
+          }
+        ],
+        "keys": [
+          [
+            "띠배너를 진한 초록 바탕에 흰 글씨로",
+            "맨 위 띠배너 배경을 연회색에서 진한 초록(#1B301D)으로, 글자를 검정 13px에서 흰색 14px로 바꿨어요. 높이는 38px에서 40px가 됐어요.\n문구 중 굵게 표시할 부분은 흰색 굵은 글씨로 나와요.\n왼쪽 닫기(X) 버튼은 시안에는 없지만 띠배너를 닫는 기능이라 남기고 흰색으로 바꿨어요.\n띠배너는 로그인하지 않은 사람에게만 보여요."
+          ],
+          [
+            "띠배너 문구·링크를 시안대로",
+            "배너매니저 '헤더 띠배너'의 문구를 '카카오톡 1초 회원가입하고 쿠폰 받자!'에서 '카카오 1초 회원가입 하면 3,000원 할인 쿠폰 지급'으로 바꿨어요. 뒷부분은 배너 이름에서 <span>으로 감싸 굵게 나와요.\n링크는 다른 스킨 미리보기 주소(/skin-skin35/member/login.html, 없는 페이지)로 돼 있던 것을 로그인 페이지(/member/login.html)로 고쳤어요."
+          ],
+          [
+            "로고를 시안 크기로",
+            "가운데 로고를 가로 78px에서 133px(높이 26px)로 키웠어요. 로고 파일은 그대로예요."
+          ]
+        ],
+        "ba": [
+          [
+            "띠배너 배경",
+            "연회색 #ECECEC",
+            "진한 초록 #1B301D"
+          ],
+          [
+            "띠배너 글자",
+            "검정 13px",
+            "흰색 14px (굵은 부분은 흰색 굵게)"
+          ],
+          [
+            "띠배너 높이",
+            "38px",
+            "40px (작은 휴대폰은 두 줄)"
+          ],
+          [
+            "닫기(X) 아이콘",
+            "검정",
+            "흰색"
+          ],
+          [
+            "로고 크기",
+            "78×15px",
+            "133×26px"
+          ],
+          [
+            "띠배너 링크",
+            "/skin-skin35/member/login.html",
+            "/member/login.html"
+          ]
+        ],
+        "keep": "로고 줄 높이(56px), 메뉴·검색·장바구니 아이콘의 크기·위치·색, 아래 메뉴 줄, 스크롤하면 헤더가 숨었다 나오는 동작, 로그인했을 때 모습(띠배너 없음)은 그대로예요. PC 가운데 화면도 휴대폰과 같은 모습이에요.",
+        "todo": [
+          [
+            "띠배너 색·글자",
+            "로그아웃 상태로 휴대폰에서 미리보기를 열어 띠배너 색과 글자(뒷부분만 굵게)가 시안과 같은지 확인해 주세요."
+          ],
+          [
+            "작은 휴대폰에서 띠배너",
+            "화면이 작은 휴대폰(가로 340px 이하)에서는 띠배너가 '카카오 1초 회원가입 하면' / '3,000원 할인 쿠폰 지급' 두 줄로 보여요. 이 모습이 괜찮은지 봐 주세요."
+          ],
+          [
+            "띠배너 누르기",
+            "띠배너를 누르면 로그인 페이지가 나오는지 확인해 주세요.\n미리보기에서는 1번 스킨 미리보기가 아니라 실제 쇼핑몰 로그인 페이지로 이동해요."
+          ],
+          [
+            "띠배너 닫기",
+            "X를 누르면 띠배너가 닫히고 헤더가 맨 위로 붙는지 확인해 주세요."
+          ],
+          [
+            "로고 크기",
+            "휴대폰과 PC에서 로고 크기가 시안과 같은지 확인해 주세요."
+          ]
+        ],
+        "dec": [],
+        "ai": [
+          [
+            "띠배너 좌우 여백 40px(시안 20px)",
+            "왼쪽 닫기 버튼과 글자가 겹치지 않게 양쪽 여백을 40px로 같게 두어 글자를 가운데에 맞췄어요.\n그래서 가로 340px 이하 화면에서는 띠배너가 두 줄이 되고, 굵은 부분이 통째로 둘째 줄로 넘어가요.\n헤더·상세페이지 탭 위치는 기존 스크립트(/components/js/header.js)가 띠배너 높이를 다시 재서 맞춰요."
+          ],
+          [
+            "아이콘 색은 그대로",
+            "메뉴·검색·장바구니 아이콘은 시안과 크기·위치·선 굵기가 같고 색만 #292929(시안 #333333)라 그대로 뒀어요(/web/icons/menu.svg, search.svg, basket.svg)."
+          ],
+          [
+            "띠배너 링크를 로그인 페이지로",
+            "'카카오 1초 회원가입' 문구에 맞춰 카카오 가입 버튼이 있는 로그인 페이지(/member/login.html)로 연결했어요."
+          ],
+          [
+            "띠배너 문구 변경은 1번 스킨에만 보임",
+            "배너매니저 '헤더 띠배너'는 지금 대표 디자인(쇼핑몰 기본디자인)에서는 쓰지 않아 실제 쇼핑몰 화면은 바뀌지 않아요."
+          ]
+        ],
+        "settings": [
+          [
+            "배너매니저 — 헤더 띠배너",
+            "맨 위 띠배너 문구·링크 · 켜짐, 배너 1개(문구: 카카오 1초 회원가입 하면 <span>3,000원 할인 쿠폰 지급</span>, 링크: /member/login.html)"
+          ],
+          [
+            "회원 로그인 여부",
+            "띠배너는 로그아웃 상태에서만 보임"
+          ]
+        ],
+        "files": [
+          [
+            "/components/top_banner.html",
+            "닫기 버튼 SVG path fill #0A0A0A → #FFFFFF / <style> .linear_banner .line_banner: 배경 var(--primary-color), 흰색 14px 400, line-height 1.4, letter-spacing -0.05rem, padding 1rem 4rem, box-sizing border-box, word-break keep-all / .linear_banner span → .linear_banner .line_banner span: inline-block, vertical-align top, 600, 흰색"
+          ],
+          [
+            "/components/css/header.css",
+            "#header .logo > picture width 78px → 133px"
+          ],
+          [
+            "배너매니저",
+            "헤더 띠배너(linear-banner) 배너 이름 → '카카오 1초 회원가입 하면 <span>3,000원 할인 쿠폰 지급</span>', 링크 /skin-skin35/member/login.html → /member/login.html"
+          ]
+        ]
       }
     ]
   }
