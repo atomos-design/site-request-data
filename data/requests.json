@@ -3271,5 +3271,30 @@
         ]
       }
     ]
+  },
+  {
+    "id": "srhanbang1-1-261216-3",
+    "short": "최대혜택가 안내 말풍선 위치",
+    "title": "최대혜택가 안내 말풍선을 느낌표 버튼 오른쪽 4px에 붙이기",
+    "mall": "새롬한방제약",
+    "requester": "김땡땡",
+    "site": "srhanbang1.cafe24.com",
+    "skin": "1",
+    "live": "base",
+    "status": "작업 중",
+    "updatedAt": 1797406878657,
+    "closed": [],
+    "rounds": [
+      {
+        "k": "request",
+        "name": "최초 요청",
+        "atMs": 1797406878657,
+        "askShots": [
+          "shots/srhanbang1-1-261216-3-0-ask-1.webp"
+        ],
+        "ask": "https://srhanbang1.cafe24.com/product/detail.html?product_no=14&cate_no=1&display_group=4 \nskin1스킨에 최대혜택가 구좌에 .coupon_benefit .benefit_popover 의 위치가 .coupon_benefit .benefit_info_btn에서 오른쪽으로 4픽셀 떨어져 위치하면 좋겠어.(첨부한 이미지 참고)\n모바일에서도 동일하게 \n지금은 고정픽셀로 되어 있어서 화면 사이즈마다 위치가 달라",
+        "note": "대상: 1번 스킨 상품 상세페이지 가격 아래 '최대 혜택가' 상자의 안내 말풍선(느낌표 버튼을 누르면 열리는 '최대 혜택가 안내'). 휴대폰과 PC 가운데 화면 모두.\n확인 상품: 샘플상품 1(상품 14번).\n첨부 캡처: 원하는 모습. '최대 혜택가' 글자 옆 느낌표 버튼 바로 오른쪽(약 4px)에 '최대 혜택가 안내' 말풍선이 붙어 있고, 말풍선 제목이 '최대 혜택가' 글자와 같은 줄에 있으며 말풍선 위쪽이 상자 위쪽 가까이에 있음."
+      }
+    ]
   }
 ]
