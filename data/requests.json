@@ -5169,14 +5169,14 @@
   {
     "id": "tokowin1995-10-261222",
     "short": "헤더 커뮤니티 하위 메뉴 보이게",
-    "title": "PC 헤더와 모바일 메뉴에 커뮤니티 하위 메뉴 3개 보이게 하기",
+    "title": "PC 헤더 '모든제품'·'커뮤니티'에 마우스를 올리면 하위 메뉴가 내려오게 하기",
     "mall": "3초랩",
     "requester": "김땡땡",
     "site": "tokowin1995.cafe24.com",
     "skin": "10",
     "live": "1",
     "status": "확인 필요",
-    "updatedAt": 1797926005417,
+    "updatedAt": 1798003688719,
     "closed": [
       "tokowin1995-10-261222:1:t0"
     ],
@@ -5376,6 +5376,90 @@
           [
             "/_tpc/assets/css/header_typeB.css",
             "`#gbHeader .menu-header .sub__category`에 `top: calc(100% + 7px)` 추가, 틈에서 hover가 풀리지 않게 `.sub__category:before`(높이 7px) 추가. 간격을 바꿀 때는 두 값을 같이 변경"
+          ]
+        ]
+      },
+      {
+        "k": "work",
+        "name": "추가 요청 2차",
+        "atMs": 1798003688719,
+        "askShots": [],
+        "ask": "모든제품 하위메뉴도 마우스오버시 내려오게 하려면 어떻게 해야돼?\n너가 처리해줘",
+        "result": "확인 필요",
+        "preview": "https://tokowin1995.cafe24.com/skin-skin10/index.html",
+        "pages": [
+          [
+            "메인 (PC 헤더)",
+            "https://tokowin1995.cafe24.com/skin-skin10/index.html"
+          ],
+          [
+            "상품 목록 (모든제품)",
+            "https://tokowin1995.cafe24.com/skin-skin10/product/list.html?cate_no=24"
+          ]
+        ],
+        "shots": [
+          {
+            "view": "p",
+            "before": "shots/tokowin1995-10-261222-3-p-before.webp",
+            "after": "shots/tokowin1995-10-261222-3-p-after.webp",
+            "beforeLabel": "지금 쇼핑몰",
+            "beforeSub": "대표 스킨 1번, '모든제품'에 마우스를 올린 상태",
+            "afterLabel": "바뀐 화면",
+            "afterSub": "스킨 10번, '모든제품'에 마우스를 올린 상태",
+            "pins": [
+              66
+            ]
+          }
+        ],
+        "keys": [
+          [
+            "PC 헤더 '모든제품'에 하위 메뉴가 나옴",
+            "마우스를 올리면 그날핏, 파라핀 풋삭스, 파라핀 글러브가 아래로 나와요.\n커뮤니티, 고객센터 하위 메뉴와 같은 높이에서 나와요.\n하위 메뉴는 원래 만들어지고 있었는데 숨겨져 있어서 안 보이던 거예요."
+          ]
+        ],
+        "ba": [
+          [
+            "PC '모든제품' 하위 메뉴",
+            "안 보임",
+            "마우스를 올리면 3개 나옴"
+          ]
+        ],
+        "keep": "커뮤니티와 고객센터 하위 메뉴, 모바일 메뉴는 그대로예요.",
+        "todo": [
+          [
+            "PC '모든제품' 하위 메뉴",
+            "모든제품에 마우스를 올려 3개가 나오는지, 하위 메뉴로 천천히 옮겨도 닫히지 않는지, 누르면 맞는 상품 목록으로 가는지 봐 주세요."
+          ],
+          [
+            "로그인한 상태의 '모든제품'",
+            "로그인한 뒤에도 하위 메뉴가 똑같이 나오는지 봐 주세요."
+          ],
+          [
+            "가로로 돌린 태블릿",
+            "화면이 큰 태블릿을 쓴다면, 가로로 돌려 모든제품을 눌렀을 때 불편한 점이 없는지 봐 주세요."
+          ]
+        ],
+        "dec": [],
+        "ai": [
+          [
+            "하위 메뉴 상자를 '모든제품' 글자 왼쪽 끝에 맞춤",
+            "커뮤니티와 고객센터는 글자 가운데에 맞춰 나와요.\n나중에 헤더에 상품 분류를 더 추가하면, 두 번째 분류부터는 상자가 글자보다 조금 왼쪽에서 시작해요."
+          ],
+          [
+            "메뉴와 하위 메뉴 사이를 지날 때도 닫히지 않게 함",
+            "커뮤니티 메뉴와 같은 방식으로 7px 빈 곳을 보이지 않게 이어 두었어요."
+          ]
+        ],
+        "settings": [
+          [
+            "상품 > 상품 관리 > 상품 분류 관리 — 분류 표시와 하위 분류",
+            "모든제품 아래에 분류를 추가하거나 이름을 바꾸면 하위 메뉴에도 반영돼요 · 지금 값은 확인 못 함"
+          ]
+        ],
+        "files": [
+          [
+            "/_tpc/assets/css/header_typeB.css",
+            "`#gbHeader .menu-header .list .sub-category { display: none; }` 삭제, `.f-category .sub-category`의 `transform: translateY(1px)`를 `top: calc(100% + 7px); left: 0;`으로 변경, 틈에서 hover가 풀리지 않게 `.f-category .sub-category:before`(높이 7px) 추가. 하위 메뉴는 기존 `/js/module/layout/category.js`가 만듦"
           ]
         ]
       }
