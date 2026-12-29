@@ -961,6 +961,11 @@
             "H13Aq0fMTbu1EV2c"
           ]
         ]
+      },
+      {
+        "k": "action",
+        "name": "확인 완료",
+        "atMs": 1796797611135
       }
     ],
     "requester": "김땡땡"
@@ -6060,8 +6065,8 @@
     "site": "likedcompany.cafe24.com",
     "skin": "71",
     "live": "35",
-    "status": "확인 필요",
-    "updatedAt": 1798504691037,
+    "status": "확인 완료",
+    "updatedAt": 1798506864359,
     "closed": [],
     "rounds": [
       {
@@ -6704,6 +6709,11 @@
             "h3·.header p·.btnLogin·ul li의 line-height 삭제(상속 1.4), h3 18px, .header p 13px, .btnLogin 글자 가운데 정렬을 flex로 변경"
           ]
         ]
+      },
+      {
+        "k": "action",
+        "name": "확인 완료",
+        "atMs": 1798506864359
       }
     ]
   }
