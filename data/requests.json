@@ -6061,7 +6061,7 @@
     "skin": "71",
     "live": "35",
     "status": "확인 필요",
-    "updatedAt": 1798504060699,
+    "updatedAt": 1798504224027,
     "closed": [],
     "rounds": [
       {
@@ -6580,6 +6580,60 @@
           [
             "/css/module/member/layer_login.css",
             ".login ul li a display:block·padding 8px 12px, li + li padding-left 삭제, .info 아래 여백 0, ul margin-bottom -8px, 구분선 위치"
+          ]
+        ]
+      },
+      {
+        "k": "work",
+        "name": "추가 요청 5차",
+        "atMs": 1798504224027,
+        "result": "확인 필요",
+        "askShots": [],
+        "ask": "엥 .xans-layout-login .ec-base-layer 의 패딩값을 줄이면 되지 왜 마이너스 마진값을 붙이는거야?",
+        "preview": "https://likedcompany.cafe24.com/skin-skin71/member/mapping_join.html",
+        "pages": [
+          [
+            "SNS 계정 연동 페이지 (팝업은 SNS 로그인으로 들어와야 열림)",
+            "https://likedcompany.cafe24.com/skin-skin71/member/mapping_join.html"
+          ]
+        ],
+        "shots": [
+          {
+            "view": "m",
+            "before": "shots/likedcompany-71-261228-4-m-after.webp",
+            "after": "shots/likedcompany-71-261228-5-m-after.webp",
+            "beforeLabel": "이전 회차",
+            "beforeSub": "추가 요청 3차",
+            "afterLabel": "바뀐 화면",
+            "afterSub": "스킨 71번",
+            "pins": [
+              70
+            ],
+            "same": true
+          }
+        ],
+        "keys": [
+          [
+            "카드 아래 간격을 만드는 방식 정리",
+            "보이는 모습은 추가 요청 4차와 같음.\n카드 아래 여백 값을 직접 줄여서 코드를 단순하게 함."
+          ]
+        ],
+        "ba": [
+          [
+            "카드 여백 (위 / 좌우 / 아래)",
+            "30 / 28 / 26px",
+            "30 / 28 / 18px"
+          ]
+        ],
+        "keep": "찾기 글자 아래부터 카드 끝까지 보이는 간격(26px)은 그대로.",
+        "todo": [],
+        "dec": [],
+        "ai": [],
+        "settings": [],
+        "files": [
+          [
+            "/css/module/member/layer_login.css",
+            ".ec-base-layer padding 30px 28px 18px, .login ul margin-bottom -8px 삭제"
           ]
         ]
       }
