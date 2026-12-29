@@ -6061,7 +6061,7 @@
     "skin": "71",
     "live": "35",
     "status": "확인 필요",
-    "updatedAt": 1798503781609,
+    "updatedAt": 1798504060699,
     "closed": [],
     "rounds": [
       {
@@ -6516,6 +6516,70 @@
           [
             "/css/module/member/layer_login.css",
             ".ec-base-layer padding 30px 28px 26px, .layer-inner max-width 420px(여백 포함), .header·h3·p, 입력칸 height 42px(테두리 포함 44px), .btnLogin 47px, .info 여백, ul li 12px"
+          ]
+        ]
+      },
+      {
+        "k": "work",
+        "name": "추가 요청 4차",
+        "atMs": 1798504060699,
+        "result": "확인 필요",
+        "askShots": [],
+        "ask": "아이디찾기·비밀번호찾기 a 태그 영역에 상하좌우 padding 주고 위아래 간격은 다시 조절해서 맞추면 되잖아",
+        "preview": "https://likedcompany.cafe24.com/skin-skin71/member/mapping_join.html",
+        "pages": [
+          [
+            "SNS 계정 연동 페이지 (팝업은 SNS 로그인으로 들어와야 열림)",
+            "https://likedcompany.cafe24.com/skin-skin71/member/mapping_join.html"
+          ]
+        ],
+        "shots": [
+          {
+            "view": "m",
+            "before": "shots/likedcompany-71-261228-4-m-after.webp",
+            "after": "shots/likedcompany-71-261228-5-m-after.webp",
+            "beforeLabel": "이전 회차",
+            "beforeSub": "추가 요청 3차",
+            "afterLabel": "바뀐 화면",
+            "afterSub": "스킨 71번",
+            "pins": [
+              67
+            ],
+            "same": true
+          }
+        ],
+        "keys": [
+          [
+            "아이디찾기·비밀번호찾기를 누르기 쉽게",
+            "글자 크기는 그대로 두고 누를 수 있는 영역만 넓힘.\n글자 위아래 간격은 넓어진 만큼 다시 맞춤."
+          ]
+        ],
+        "ba": [
+          [
+            "누를 수 있는 높이",
+            "14px",
+            "32px"
+          ],
+          [
+            "안내 문구와 찾기 글자 사이",
+            "6px",
+            "8px"
+          ]
+        ],
+        "keep": "글자 크기와 색, 카드 아래 여백(26px)은 그대로 둠.",
+        "todo": [
+          [
+            "찾기 글자가 잘 눌리는지",
+            "휴대폰에서 아이디찾기와 비밀번호찾기를 각각 눌러 맞는 페이지로 이동하는지 확인."
+          ]
+        ],
+        "dec": [],
+        "ai": [],
+        "settings": [],
+        "files": [
+          [
+            "/css/module/member/layer_login.css",
+            ".login ul li a display:block·padding 8px 12px, li + li padding-left 삭제, .info 아래 여백 0, ul margin-bottom -8px, 구분선 위치"
           ]
         ]
       }
